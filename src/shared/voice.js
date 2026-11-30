@@ -1,9 +1,11 @@
-// Select a Vietnamese voice explicitly and prefer the device's voice, including on iPad.
-// If there is no Vietnamese voice, leave the text and sound effects available without speech.
-import { soundOn } from "./sound.js";
+// Use bundled speech for the lines whose pronunciation differs across system voices.
+import { audioContext, onSoundOff, soundOn } from "./sound.js";
+import { speechClips } from "./voice-clips.js";
 
 const VIETNAMESE_LOCALE = "vi-VN";
+const CLIP_URL = "assets/voice/be.m4a";
 let viVoice = null, speaking = null;
+let clipBufferPromise, clipSource, speechRequest = 0;
 function findVietnameseVoice() {
   if (!("speechSynthesis" in window)) return null;
   const locale = (v) => (v.lang || "").replace(/_/g, "-").toLowerCase();
@@ -19,11 +21,46 @@ if ("speechSynthesis" in window) {
   try { speechSynthesis.addEventListener("voiceschanged", findVietnameseVoice); } catch { speechSynthesis.onvoiceschanged = findVietnameseVoice; }
 }
 
-export function sayVietnamese(text) {
-  if (!soundOn() || !("speechSynthesis" in window)) return;
-  const voice = viVoice || findVietnameseVoice(); if (!voice) return;
+async function playClip([offset, duration], request) {
   try {
-    speechSynthesis.cancel();
+    const context = audioContext();
+    if (!context) return;
+    if (!clipBufferPromise) {
+      clipBufferPromise = fetch(CLIP_URL).then((response) => {
+        if (!response.ok) throw new Error(`Speech audio: ${response.status}`);
+        return response.arrayBuffer();
+      }).then((bytes) => context.decodeAudioData(bytes)).catch((error) => {
+        clipBufferPromise = null;
+        throw error;
+      });
+    }
+    const buffer = await clipBufferPromise;
+    if (request !== speechRequest || !soundOn()) return;
+
+    const source = context.createBufferSource();
+    source.buffer = buffer;
+    source.connect(context.destination);
+    source.onended = () => {
+      source.disconnect();
+      if (clipSource === source) clipSource = null;
+    };
+    source.start(0, offset, duration);
+    clipSource = source;
+  } catch {}
+}
+
+export function sayVietnamese(text) {
+  if (!soundOn()) return;
+  stopSpeaking();
+  const clip = speechClips.get(text);
+  if (clip) {
+    playClip(clip, speechRequest);
+    return;
+  }
+
+  const voice = viVoice || findVietnameseVoice();
+  if (!voice) return;
+  try {
     const u = new SpeechSynthesisUtterance(text);
     u.voice = voice;
     u.lang = VIETNAMESE_LOCALE;
@@ -37,6 +74,13 @@ export function sayVietnamese(text) {
 }
 
 export function stopSpeaking() {
+  speechRequest++;
+  if (clipSource) {
+    clipSource.stop();
+    clipSource = null;
+  }
   speaking = null;
   try { speechSynthesis.cancel(); } catch {}
 }
+
+onSoundOff(stopSpeaking);

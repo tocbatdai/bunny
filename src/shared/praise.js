@@ -24,7 +24,9 @@ export function showPraise(text, { onStay, onNext, onClose, stayIcon = "🖍️"
 export function hidePraise() {
   const h = handlers;
   handlers = null;
-  $("#praise").hidden = true; stopSpeaking();
+  const card = $("#praise");
+  if (!card.hidden) stopSpeaking();
+  card.hidden = true;
   if (h && h.onClose) h.onClose();
 }
 

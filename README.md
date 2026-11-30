@@ -35,7 +35,7 @@ Trang chủ là một cảnh thế giới vẽ tay. Mỗi ngôi nhà là một k
 - 12 màu lớn, dễ chạm. Chạm một vùng là tô cả vùng, chạm lên nét vẽ thì tự chọn vùng gần nhất.
 - Nút ↶ quay lại bước trước. Nút ↺ phải **giữ** khoảng 1 giây mới xóa hết màu, bấm nhầm không sao.
 - Màu bé tô được lưu lại, mở lại tranh vẫn còn.
-- Tô kín 100% các vùng thì có lời khen, pháo giấy và giọng đọc (giọng tiếng Việt của máy; máy không có giọng tiếng Việt thì chỉ hiện chữ, không đọc sai). Nút 🔊 bật/tắt toàn bộ âm thanh.
+- Tô kín 100% các vùng thì có lời khen, pháo giấy và giọng đọc. Các câu có chữ “bé” dùng clip tạo sẵn. Các câu còn lại dùng giọng tiếng Việt của máy nếu có. Nút 🔊 bật/tắt toàn bộ âm thanh.
 - Chỉ nhận một ngón tay mỗi lần, nên lòng bàn tay chạm vào màn hình không làm tô lung tung.
 
 ## Cài lên điện thoại/tablet
@@ -93,3 +93,6 @@ Import repository vào Vercel (hoặc GitHub Pages). Không cần build command,
 
 ## Lưu ý về hình ảnh
 Tranh SVG trong `assets/coloring` là minh họa vector đơn giản tạo riêng cho dự án; nhóm "Nhân vật" là mascot nguyên bản. Cảnh thế giới ở trang chủ (`world.js`) và 48 con vật ở Vườn Thú (`animals.js`) cũng là hình vẽ nguyên bản cho dự án. Nếu muốn đưa nhân vật có bản quyền vào bản phát hành công khai, cần có quyền sử dụng artwork phù hợp.
+
+## Nguồn giọng đọc
+Các clip trong `assets/voice/be.m4a` được tạo bằng [Piper VAIS 1000](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/vi/vi_VN/vais1000/medium/MODEL_CARD), huấn luyện trên bộ dữ liệu VAIS 1000 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Vị trí từng câu trong tệp được khai báo ở `src/shared/voice-clips.js`.

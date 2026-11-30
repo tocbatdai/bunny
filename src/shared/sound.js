@@ -5,6 +5,8 @@ import { store } from "./dom.js";
 
 let on = store.get("sound", true);
 export const soundOn = () => on;
+const soundOffListeners = new Set();
+export const onSoundOff = (fn) => soundOffListeners.add(fn);
 
 let audio = null;
 function ctx() {
@@ -121,7 +123,7 @@ function renderButtons() {
 function toggleSound() {
   on = !on; store.set("sound", on); renderButtons();
   if (on) { unlockAudio(); if (musicWanted) { pauseMusic(); musicStep(); } }
-  else { pauseMusic(); if (silentClip) silentClip.pause(); try { speechSynthesis.cancel(); } catch {} }
+  else { pauseMusic(); if (silentClip) silentClip.pause(); soundOffListeners.forEach((fn) => fn()); }
 }
 export function bindSoundButton(btn) {
   buttons.add(btn); renderButtons();
