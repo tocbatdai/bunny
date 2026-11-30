@@ -33,11 +33,12 @@ Trang chủ là một cảnh thế giới vẽ tay. Chạm vào một ngôi nhà
 - Giọng đọc số và tên chữ có sẵn để học offline.
 
 ### Bé Vẽ Vui
+- Bộ 28 tranh cho bé 2–3 tuổi, mỗi tranh có 1–5 vùng tô, nét đậm và nền trắng. Tranh cũ và màu bé đã tô vẫn dùng được trong Bé Ghép Hình.
 - Chạm vào tranh là mở màn tô toàn màn hình. Nút 🏠 to ở góc trái để về trang chủ (nút Back của điện thoại cũng được).
 - 12 màu lớn, dễ chạm. Chạm một vùng là tô cả vùng, chạm lên nét vẽ thì tự chọn vùng gần nhất.
 - Nút ↶ quay lại bước trước. Nút ↺ phải **giữ** khoảng 1 giây mới xóa hết màu, bấm nhầm không sao.
 - Màu bé tô được lưu lại, mở lại tranh vẫn còn.
-- Tô kín 100% các vùng thì có lời khen, pháo giấy và giọng đọc. Các câu có chữ “bé” dùng clip tạo sẵn. Các câu còn lại dùng giọng tiếng Việt của máy nếu có. Nút 🔊 bật/tắt toàn bộ âm thanh.
+- Tô hết các vùng của hình thì có lời khen, pháo giấy và giọng đọc. Nền được tô tùy ý. Các câu có chữ “bé” dùng clip tạo sẵn. Các câu còn lại dùng giọng tiếng Việt của máy nếu có. Nút 🔊 bật/tắt toàn bộ âm thanh.
 - Chỉ nhận một ngón tay mỗi lần, nên lòng bàn tay chạm vào màn hình không làm tô lung tung.
 
 ## Cài lên điện thoại/tablet
@@ -86,7 +87,7 @@ Lần đầu mở app (có mạng), service worker lưu toàn bộ code của m�
 
 ## Thêm hoặc sửa tranh
 1. Bỏ file vào `assets/coloring/` (PNG nét đen trên nền trắng, hoặc SVG với các vùng có `data-region`).
-2. Thêm một dòng vào `data/drawings.js` (`id` không trùng).
+2. Thêm một dòng vào `colouringDrawings` trong `data/drawings.js` cho tranh xuất hiện ở cả Bé Vẽ Vui và Bé Ghép Hình (`id` không trùng).
 3. Chạy `python tools/dev_server.py`, mở http://localhost:5173/tools/build.html, bấm **Build** (thêm `?only=id1,id2` để build vài tranh).
 4. Tăng `ART_VERSION` trong `sw.js` để máy đã cài tải lại tranh mới (sửa code thì tăng `APP_VERSION`).
 5. Commit cả các file sinh ra trong `assets/pages`, `assets/thumbs`, `assets/icons`.

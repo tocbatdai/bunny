@@ -3,7 +3,7 @@
 // - Pictures (assets/): cache-first; a picture is stored the first time it is opened.
 // Bump APP_VERSION when app code changes, ART_VERSION after re-running tools/build.html or changing
 // pictures, so installed devices fetch the new files (pictures are not re-downloaded for code changes).
-const APP_VERSION = "20", ART_VERSION = "5";
+const APP_VERSION = "21", ART_VERSION = "5";
 const SHELL = `bvv-shell-v${APP_VERSION}`, ART = `bvv-art-v${ART_VERSION}`;
 const VOICE_ASSETS = ["assets/voice/be.m4a", "assets/voice/hoc-tap.m4a"];
 const NATURE_ASSETS = ["meadow.jpg", "bo.mp3", "cho.mp3", "cu.mp3", "cuu.mp3", "ech.mp3", "ga.mp3", "meo.mp3", "vit.mp3"]
@@ -24,7 +24,7 @@ self.addEventListener("install", (e) => {
     // Thumbnails are small (~10 KB each): cache them all so the gallery works offline.
     try {
       // (import() is not allowed in service workers, so read the ids out of the catalogue text)
-      const text = await (await caches.match("data/drawings.js")).text();
+      const text = await (await shell.match("data/drawings.js")).text();
       const ids = [...text.matchAll(/"id":"([^"]+)"/g)].map((m) => m[1]);
       const art = await caches.open(ART);
       await art.addAll(ids.map((id) => `assets/thumbs/${id}.webp`));

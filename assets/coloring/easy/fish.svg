@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440">
+  <style>
+    [data-region] { fill: #fff; stroke: #292533; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+    .line { fill: none; stroke: #292533; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+    .dot { fill: #292533; }
+  </style>
+  <path data-region="1" d="M282 214Q342 148 374 156Q394 165 372 219Q394 273 374 282Q341 290 282 226Z"/>
+  <path data-region="1" d="M62 220Q62 138 162 125Q259 114 326 220Q258 326 162 315Q62 302 62 220Z"/>
+  <path data-region="1" d="M176 224Q215 211 244 254Q209 290 170 264Q151 246 176 224Z"/>
+  <circle class="dot" cx="128" cy="201" r="12"/>
+  <path class="line" d="M98 246Q111 259 128 250"/>
+</svg>

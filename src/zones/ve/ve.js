@@ -4,7 +4,7 @@
 // Each picture's colouring areas are pre-computed (tools/build.html), so opening a picture is:
 // fetch line art + area map, decode, draw. A tap paints one pre-indexed pixel list and redraws
 // only that area's rectangle, which keeps it smooth on low-end phones and tablets.
-import { drawings, categories } from "../../../data/drawings.js";
+import { drawings, colouringDrawings, categories } from "../../../data/drawings.js";
 import { pagePaths, decodeAreas, indexAreas, COLORS } from "../../pages.js";
 import { $, store, loadImage } from "../../shared/dom.js";
 import { tone, unlockAudio, startMusic, stopMusic } from "../../shared/sound.js";
@@ -13,7 +13,7 @@ import { navigate, back } from "../../router.js";
 
 const MIN_REQUIRED_SHARE = 0.0005;           // smaller inner areas (~18x18 px on 800x800) are not needed for 100%
 const HOLD_MS = 800;                         // reset button hold time
-const SNAP_RADIUS = 10;                       // a tap on a line snaps to the nearest area (px)
+const SNAP_RADIUS = 8;                       // touch tolerance on the displayed canvas (CSS px)
 const PRAISE = ["Bé tô màu đẹp quá!", "Hoan hô! Bé giỏi lắm!", "Tuyệt vời! Bé là họa sĩ nhí!", "Đẹp quá! Thưởng bé một tràng pháo tay!"];
 
 const state = {
@@ -23,7 +23,7 @@ const state = {
   page: null,      // loaded page data (see openPicture)
   loadToken: 0,
 };
-const pictureList = () => drawings.filter((d) => state.category === "all" || d.category === state.category);
+const pictureList = () => colouringDrawings.filter((d) => state.category === "all" || d.category === state.category);
 
 /* ------------------------------------------------------------- zone API */
 export function show([id]) {
@@ -133,25 +133,32 @@ function paintArea(id, colorIndex, draw = true) {
   if (draw) { const k = id * 4; g2d.putImageData(p.out, 0, 0, box[k], box[k + 1], box[k + 2] - box[k] + 1, box[k + 3] - box[k + 1] + 1); }
 }
 
-function areaAt(x, y) {
-  const { w, h, labels } = state.page;
+function areaAt(x, y, radius) {
+  const { w, h, labels, required } = state.page;
   const px = Math.floor(x), py = Math.floor(y);
   if (px < 0 || py < 0 || px >= w || py >= h) return 0;
   if (labels[py * w + px]) return labels[py * w + px];
-  let best = 0, bestD = Infinity;
-  for (let dy = -SNAP_RADIUS; dy <= SNAP_RADIUS; dy++) for (let dx = -SNAP_RADIUS; dx <= SNAP_RADIUS; dx++) {
-    const xx = px + dx, yy = py + dy, dist = dx * dx + dy * dy;
-    if (xx < 0 || yy < 0 || xx >= w || yy >= h || dist >= bestD) continue;
-    const id = labels[yy * w + xx]; if (id) { best = id; bestD = dist; }
+  // On a thick outline, prefer the picture over the background.
+  let best = 0, bestDist = radius ** 2 + 1;
+  let fallback = 0, fallbackDist = bestDist;
+  for (let yy = Math.max(0, py - radius); yy <= Math.min(h - 1, py + radius); yy++) {
+    for (let xx = Math.max(0, px - radius); xx <= Math.min(w - 1, px + radius); xx++) {
+      const id = labels[yy * w + xx];
+      if (!id) continue;
+      const dist = (xx - px) ** 2 + (yy - py) ** 2;
+      if (required.has(id)) {
+        if (dist < bestDist) { best = id; bestDist = dist; }
+      } else if (dist < fallbackDist) {
+        fallback = id; fallbackDist = dist;
+      }
+    }
   }
-  return best;
+  return best || fallback;
 }
 
-let saveTimer = null;
 function savePage() {
-  clearTimeout(saveTimer);
-  const id = state.drawing.id, fills = state.page.fills;
-  saveTimer = setTimeout(() => { if (fills.size) store.set("page:" + id, Object.fromEntries(fills)); else store.del("page:" + id); }, 400);
+  const key = "page:" + state.drawing.id, { fills } = state.page;
+  if (fills.size) store.set(key, Object.fromEntries(fills)); else store.del(key);
 }
 
 // One finger at a time: a palm or a second finger on the picture is ignored.
@@ -160,13 +167,20 @@ canvas.addEventListener("pointerdown", (e) => {
   fingers.add(e.pointerId);
   if (!state.page || fingers.size > 1 || (e.pointerType === "mouse" && e.button !== 0)) return;
   const r = canvas.getBoundingClientRect(), p = state.page;
-  const id = areaAt((e.clientX - r.left) * p.w / r.width, (e.clientY - r.top) * p.h / r.height);
+  const scaleX = p.w / canvas.clientWidth, scaleY = p.h / canvas.clientHeight;
+  const x = (e.clientX - r.left - canvas.clientLeft) * scaleX;
+  const y = (e.clientY - r.top - canvas.clientTop) * scaleY;
+  const id = areaAt(x, y, Math.max(12, Math.ceil(SNAP_RADIUS * scaleX)));
   if (!id) return;
   const prev = p.fills.has(id) ? p.fills.get(id) : null;
   if (prev === state.color) { tone(330, { dur: 0.12, vol: 0.03 }); return; }
   p.undo.push([id, prev]); if (p.undo.length > 100) p.undo.shift();
   paintArea(id, state.color); popSound(state.color); savePage(); renderUndo();
-  if (!p.praised && isFinished()) { p.praised = true; setTimeout(praise, 350); }
+  if (!p.praised && isFinished()) setTimeout(() => {
+    if (state.page !== p || p.praised || !isFinished()) return;
+    p.praised = true;
+    praise();
+  }, 350);
 });
 for (const ev of ["pointerup", "pointercancel", "pointerleave"]) canvas.addEventListener(ev, (e) => fingers.delete(e.pointerId));
 

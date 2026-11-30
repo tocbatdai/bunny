@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440">
+  <style>
+    [data-region] { fill: #fff; stroke: #292533; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+    .line { fill: none; stroke: #292533; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <ellipse data-region="1" cx="122" cy="305" rx="42" ry="42"/>
+  <ellipse data-region="1" cx="311" cy="305" rx="42" ry="42"/>
+  <path data-region="1" d="M62 190Q62 135 119 130H343Q374 130 378 167L386 262Q388 289 359 289H81Q54 289 54 261Z"/>
+  <rect data-region="1" x="89" y="159" width="112" height="61" rx="15"/>
+  <rect data-region="1" x="231" y="159" width="113" height="61" rx="15"/>
+  <path class="line" d="M111 251H157M313 253H348"/>
+</svg>

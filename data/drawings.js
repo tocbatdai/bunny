@@ -1,7 +1,41 @@
 // Picture catalogue. `src` is the original artwork; tools/build.html turns each one into
 // assets/pages/<id>.png (line art), assets/pages/<id>.bin (pre-computed colouring areas)
 // and assets/thumbs/<id>.webp (gallery thumbnail).
+// The colouring gallery starts with the large, simple pictures. Original IDs and art
+// stay available for saved puzzles and direct links to older pictures.
+export const colouringDrawings = [
+  {"id":"easy-fish","name":"Cá nhỏ","category":"animals","src":"assets/coloring/easy/fish.svg"},
+  {"id":"easy-apple","name":"Quả táo","category":"nature","src":"assets/coloring/easy/apple.svg"},
+  {"id":"easy-boat","name":"Thuyền buồm","category":"transport","src":"assets/coloring/easy/boat.svg"},
+  {"id":"easy-bunny","name":"Thỏ con","category":"animals","src":"assets/coloring/easy/bunny.svg"},
+  {"id":"easy-duck","name":"Vịt con","category":"animals","src":"assets/coloring/easy/duck.svg"},
+  {"id":"easy-car","name":"Ô tô nhỏ","category":"transport","src":"assets/coloring/easy/car.svg"},
+  {"id":"easy-star","name":"Ngôi sao cười","category":"characters","src":"assets/coloring/easy/star.svg"},
+  {"id":"easy-sun","name":"Ông mặt trời","category":"nature","src":"assets/coloring/easy/sun.svg"},
+  {"id":"easy-turtle","name":"Rùa con","category":"animals","src":"assets/coloring/easy/turtle.svg"},
+  {"id":"easy-cat","name":"Mèo con","category":"animals","src":"assets/coloring/easy/cat.svg"},
+  {"id":"easy-rainbow","name":"Cầu vồng","category":"nature","src":"assets/coloring/easy/rainbow.svg"},
+  {"id":"easy-robot","name":"Bạn rô-bốt","category":"characters","src":"assets/coloring/easy/robot.svg"},
+  {"id":"easy-pup","name":"Cún con","category":"animals","src":"assets/coloring/easy/pup.svg"},
+  {"id":"easy-flower","name":"Bông hoa","category":"nature","src":"assets/coloring/easy/flower.svg"},
+  {"id":"easy-train","name":"Tàu hỏa","category":"transport","src":"assets/coloring/easy/train.svg"},
+  {"id":"easy-chick","name":"Gà con","category":"animals","src":"assets/coloring/easy/chick.svg"},
+  {"id":"easy-butterfly","name":"Bướm xinh","category":"animals","src":"assets/coloring/easy/butterfly.svg"},
+  {"id":"easy-cloud","name":"Mây mưa","category":"nature","src":"assets/coloring/easy/cloud.svg"},
+  {"id":"easy-rocket","name":"Tên lửa","category":"transport","src":"assets/coloring/easy/rocket.svg"},
+  {"id":"easy-dino","name":"Khủng long con","category":"characters","src":"assets/coloring/easy/dino.svg"},
+  {"id":"easy-whale","name":"Cá voi","category":"animals","src":"assets/coloring/easy/whale.svg"},
+  {"id":"easy-snail","name":"Ốc sên","category":"animals","src":"assets/coloring/easy/snail.svg"},
+  {"id":"easy-monster","name":"Bạn một mắt","category":"characters","src":"assets/coloring/easy/monster.svg"},
+  {"id":"easy-strawberry","name":"Quả dâu tây","category":"nature","src":"assets/coloring/easy/strawberry.svg"},
+  {"id":"easy-bus","name":"Xe buýt","category":"transport","src":"assets/coloring/easy/bus.svg"},
+  {"id":"easy-bear","name":"Gấu con","category":"animals","src":"assets/coloring/easy/bear.svg"},
+  {"id":"easy-snowman","name":"Người tuyết","category":"characters","src":"assets/coloring/easy/snowman.svg"},
+  {"id":"easy-truck","name":"Xe tải","category":"transport","src":"assets/coloring/easy/truck.svg"},
+];
+
 export const drawings = [
+  ...colouringDrawings,
   {"id":"police-001","name":"Xe cảnh sát","category":"transport","src":"assets/coloring/xe-canh-sat.svg"},
   {"id":"police-002","name":"Xe cảnh sát nhỏ","category":"transport","src":"assets/coloring/xe-canh-sat-nho.svg"},
   {"id":"police-003","name":"Xe tải cảnh sát","category":"transport","src":"assets/coloring/xe-tai-canh-sat.svg"},
