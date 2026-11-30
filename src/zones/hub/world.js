@@ -79,14 +79,12 @@ const ART = {
     <rect x="80" y="236" width="140" height="16" fill="#ffe0b2" ${K}/><rect x="80" y="282" width="140" height="16" fill="#ffe0b2" ${K}/>
     ${[92, 122, 152, 182, 208].map((x) => `<path d="M${x} 318V230L${x + 8} 218L${x + 16} 230V318Z" fill="#fff3e0" ${K}/>`).join("")}`,
 
-  // Nhà âm nhạc: purple dome house with piano keys and a music note.
+  // Nhà âm nhạc: purple dome house with a music note and a green garden border.
   "am-nhac": () => `
     <rect x="60" y="160" width="180" height="156" rx="10" fill="#efe6ff" ${K}/>
     <path d="M38 170Q150 30 262 170Z" fill="#ab82d6" ${K}/>
     <path d="M140 132V86L172 78V96L150 101V132" fill="${INK}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><ellipse cx="132" cy="134" rx="13" ry="10" fill="${INK}"/>
-    <rect x="60" y="270" width="180" height="46" fill="#fff" ${K}/>
-    ${[78, 96, 114, 186, 204, 222].map((x) => `<path d="M${x} 270V316" stroke="${INK}" stroke-width="3"/>`).join("")}
-    ${[87, 105, 195, 213].map((x) => `<rect x="${x - 5}" y="270" width="10" height="26" fill="${INK}"/>`).join("")}
+    <rect x="60" y="278" width="180" height="38" rx="8" fill="#a9d979" ${K}/>
     <path d="M124 316V236Q150 210 176 236V316Z" fill="#ff9f43" ${K}/>
     <circle cx="94" cy="214" r="17" fill="#bfe7ff" ${K}/><circle cx="206" cy="214" r="17" fill="#bfe7ff" ${K}/>`,
 

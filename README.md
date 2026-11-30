@@ -10,7 +10,7 @@ Trang chủ là một cảnh thế giới vẽ tay. Mỗi ngôi nhà là một k
 | 🎨 Vẽ Vui | Bé Vẽ Vui (tô màu) | Có |
 | 🧩 Ghép Hình | Bé Ghép Hình | Có |
 | 🦒 Vườn Thú | Bé Học Nhận Biết | Có |
-| 🎵 Âm Nhạc | Bé Khám Phá Âm Thanh | Có |
+| 🎵 Âm Nhạc | Âm thanh thiên nhiên | Có |
 | 📖 Kể Chuyện | Bé Nghe Kể Chuyện | Sắp có |
 
 ### Bé Ghép Hình
@@ -23,12 +23,9 @@ Trang chủ là một cảnh thế giới vẽ tay. Mỗi ngôi nhà là một k
 - Chạm con vật thì nó nhảy lên và giọng đọc tên kèm tiếng kêu ("Con mèo. Meo meo!").
 - Nút 🎯 **Tìm con vật**: giọng hỏi "Con vịt đâu?". Lúc đầu 2 lựa chọn, đúng 3 lần thì 3 lựa chọn, đúng 8 lần thì 4. Chọn sai thì giọng nói tên con bé vừa chạm rồi hỏi lại. Nút 👂 nghe lại câu hỏi. Cứ đúng 5 lần thì có lời khen.
 
-### Bé Khám Phá Âm Thanh (Âm Nhạc)
-- 🎹 **Đàn piano**: 8 phím trắng to (Đô đến Đô cao, mỗi phím có dải màu ở mép) và 5 phím đen. Chạm nhiều ngón cùng lúc được, vuốt dọc bàn phím thì đàn kêu liên tiếp. Tiếng piano tổng hợp bằng Web Audio, không cần file âm thanh. Cầm máy dọc thì bàn phím xoay nằm dọc màn hình (nốt trầm ở trên).
-  - 🎵 chơi tự do; ⭐ 🐑 🐮 là 3 bài (giai điệu dân gian đã hết bản quyền, chỉ có nhạc, không có lời): phím cần nhấn tiếp theo sáng màu và có ngôi sao, nhấn đúng thì bài đi tiếp, nhấn phím khác vẫn có tiếng. Nút 👂 nghe bài mẫu. Chơi hết bài thì có lời khen.
-- 🎤 **Mic vui**: bạn thú trên sân khấu nhảy theo giọng bé, đèn sáng và sao bay khi bé hát to (chạm bạn thú để đổi bạn khác). Nút 🔴 thu 5 giây rồi nghe lại bằng 🙂 giọng bé, 🐭 giọng chuột, 🐻 giọng gấu, 🏔️ giọng vọng.
-  - Cần cho phép dùng micro. Tiếng chỉ nằm trong máy, không gửi đi, không lưu lại; micro tắt ngay khi thu xong và khi rời màn hình.
-- 🥁 **Ban nhạc thú**: chạm Voi, Khỉ, Vịt hoặc Vẹt để chơi trống trầm, trống nhỏ, maracas hoặc chuông. Nút ♫ **Nhịp nền** bật/tắt phần đệm.
+### Âm thanh thiên nhiên (Âm Nhạc)
+- Chạm chó, mèo, bò, cừu, gà, vịt, ếch hoặc cú trên đồng cỏ để nghe tiếng kêu. Cảnh xếp lại khi xoay màn hình.
+- Nút 🔊 bật/tắt âm thanh. Phông nền và các clip tiếng kêu được lưu để chơi offline.
 
 ### Bé Vẽ Vui
 - Chạm vào tranh là mở màn tô toàn màn hình. Nút 🏠 to ở góc trái để về trang chủ (nút Back của điện thoại cũng được).
@@ -47,12 +44,12 @@ Trang chủ là một cảnh thế giới vẽ tay. Mỗi ngôi nhà là một k
 |---|---|
 | `index.html`, `styles.css` | Giao diện |
 | `app.js` | Khung app: nút dùng chung, router, offline |
-| `src/router.js` | Router theo hash: `#/` (trang chủ thế giới), `#/ve` và `#/ve/<id>` (tô màu), `#/ghep-hinh` và `#/ghep-hinh/<id>` (ghép hình), `#/nhan-biet` và `#/nhan-biet/tim` (vườn thú), `#/am-nhac`, `#/am-nhac/dan`, `#/am-nhac/mic` (âm nhạc). Mỗi khu tải lần đầu khi bé vào |
+| `src/router.js` | Router theo hash: `#/` (trang chủ thế giới), `#/ve` và `#/ve/<id>` (tô màu), `#/ghep-hinh` và `#/ghep-hinh/<id>` (ghép hình), `#/nhan-biet` và `#/nhan-biet/tim` (vườn thú), `#/am-nhac` (âm thanh thiên nhiên). Mỗi khu tải lần đầu khi bé vào |
 | `src/shared/` | Dùng chung cho mọi khu: âm thanh và nhạc, giọng đọc tiếng Việt, màn khen, lưu dữ liệu |
 | `src/zones/hub/` | Trang chủ: cảnh thế giới SVG (bố cục ngang và dọc) và danh sách ngôi nhà trong `world.js` |
 | `src/zones/ve/` | Khu tô màu (Bé Vẽ Vui) |
 | `src/zones/nhan-biet/` | Khu Vườn Thú. Hình con vật là SVG vẽ trong `animals.js` (thêm con mới: thêm một mục vào danh sách) |
-| `src/zones/am-nhac/` | Khu Âm Nhạc: đàn piano trong `am-nhac.js`, Mic vui trong `mic.js`, Ban nhạc thú trong `band.js` |
+| `src/zones/am-nhac/` | Cảnh thiên nhiên và phát tiếng con vật |
 | `src/zones/ghep-hinh/` | Khu ghép hình. Tranh màu được vẽ ngay trên máy từ nét vẽ và file vùng tô (`src/shared/picture.js`) |
 | `src/pages.js` | Định dạng file vùng tô (dùng chung cho app và công cụ build) |
 | `data/drawings.js` | Danh sách tranh và danh mục |
@@ -96,3 +93,18 @@ Tranh SVG trong `assets/coloring` là minh họa vector đơn giản tạo riên
 
 ## Nguồn giọng đọc
 Các clip trong `assets/voice/be.m4a` được tạo bằng [Piper VAIS 1000](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/vi/vi_VN/vais1000/medium/MODEL_CARD), huấn luyện trên bộ dữ liệu VAIS 1000 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Vị trí từng câu trong tệp được khai báo ở `src/shared/voice-clips.js`.
+
+## Nguồn tiếng con vật
+
+Các tệp trong `assets/nature/` dùng bản MP3 do Wikimedia Commons chuyển mã từ bản thu gốc.
+
+| Con vật | Bản thu và tác giả | Giấy phép |
+|---|---|---|
+| Chó | [Barking of a dog](https://commons.wikimedia.org/wiki/File:Barking_of_a_dog.ogg) – Amada44 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Mèo | [Meow](https://commons.wikimedia.org/wiki/File:Meow.ogg) – Dan Crosby | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Bò | [Mudchute cow 1](https://commons.wikimedia.org/wiki/File:Mudchute_cow_1.ogg) – Secretlondon | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Cừu | [Sheep bleating](https://commons.wikimedia.org/wiki/File:Sheep_bleating.ogg) – earthcalling | Phạm vi công cộng |
+| Gà | [Rooster crowing](https://commons.wikimedia.org/wiki/File:Rooster_crowing.oga) – Georgethewriter | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Vịt | [Ducks snatching](https://commons.wikimedia.org/wiki/File:Ducks_snatching.ogg) – Bert76 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Ếch | [Wood Frogs calling in spring](https://commons.wikimedia.org/wiki/File:Wood_Frogs_calling_in_spring.ogg) – D. Gordon E. Robertson | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Cú | [Northern hawk owl](https://commons.wikimedia.org/wiki/File:Northern_hawk_owl.ogg) – Jamescandless | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
