@@ -109,6 +109,55 @@
     <main id="nature-animals" class="nature-animals" aria-label="Các con vật"></main>
   </div>
 
+  <div id="learning" class="learning home" hidden>
+    <header class="home-bar learning-header">
+      <button id="learn-home" class="round-btn home-btn" type="button" aria-label="Về Thế Giới Của Bé">🏠</button>
+      <h1>Học tập</h1>
+      <button id="learn-sound" class="round-btn" type="button" aria-pressed="true" aria-label="Tắt âm thanh">🔊</button>
+    </header>
+    <nav id="learn-modes" class="learn-modes" aria-label="Chọn bài học">
+      <button type="button" data-mode="dem-so" aria-controls="learn-numbers" aria-pressed="true"><span aria-hidden="true">🔢</span> Đếm số</button>
+      <button type="button" data-mode="chu-cai" aria-controls="learn-letters" aria-pressed="false"><span aria-hidden="true">🔤</span> Chữ cái</button>
+    </nav>
+    <main class="learn-main">
+      <section id="learn-numbers" class="learn-layout" aria-labelledby="learn-count-title">
+        <div class="learn-card learn-count">
+          <div class="learn-count-head">
+            <div>
+              <h2 id="learn-count-title"><strong id="learn-number">1</strong> quả táo</h2>
+              <p>Chạm từng quả táo để đếm.</p>
+            </div>
+            <button id="learn-listen-number" class="learn-small" type="button"><span aria-hidden="true">🔊</span> Nghe số</button>
+          </div>
+          <div id="learn-apples" class="learn-apples" role="group" aria-label="Các quả táo"></div>
+          <div class="learn-count-foot">
+            <p id="learn-progress" role="status"></p>
+            <button id="learn-recount" class="learn-small" type="button" disabled><span aria-hidden="true">↻</span> Đếm lại</button>
+          </div>
+        </div>
+        <div class="learn-card learn-options">
+          <h2>Chọn số</h2>
+          <div id="learn-number-keys" class="learn-keys learn-number-keys" role="group" aria-label="Các số từ 1 đến 10"></div>
+        </div>
+      </section>
+      <section id="learn-letters" class="learn-layout" aria-labelledby="learn-alphabet-title" hidden>
+        <div class="learn-card learn-letter-preview">
+          <div class="learn-letter-forms">
+            <div><strong id="learn-uppercase">A</strong><span>Chữ hoa</span></div>
+            <div><strong id="learn-lowercase">a</strong><span>Chữ thường</span></div>
+          </div>
+          <p id="learn-letter-name" role="status"></p>
+          <button id="learn-listen-letter" class="learn-small" type="button"><span aria-hidden="true">🔊</span> Nghe lại</button>
+        </div>
+        <div class="learn-card learn-options">
+          <h2 id="learn-alphabet-title">Bảng chữ cái tiếng Việt</h2>
+          <p>Chạm vào chữ để nghe tên.</p>
+          <div id="learn-letter-keys" class="learn-keys learn-letter-keys" role="group" aria-label="Các chữ cái tiếng Việt"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
   <!-- Colouring screen (full screen) -->
   <div id="paint" class="paint" hidden>
     <header class="paint-bar">

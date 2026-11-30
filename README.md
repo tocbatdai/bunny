@@ -3,7 +3,7 @@
 Web app tĩnh (HTML/CSS/JS thuần, không cần backend, không cần cài package). Cài được lên màn hình chính như một ứng dụng: chạy toàn màn hình và dùng được khi không có mạng.
 
 ## Dành cho bé
-Trang chủ là một cảnh thế giới vẽ tay. Mỗi ngôi nhà là một khu chơi: chạm vào thì nhà nảy lên, giọng đọc tên khu rồi mở ra. Nhà chưa làm xong đang "ngủ" (zzz), chạm vào thì nghe "Sắp có rồi!".
+Trang chủ là một cảnh thế giới vẽ tay. Chạm vào một ngôi nhà để nghe tên và mở khu tương ứng.
 
 | Ngôi nhà | Khu | Trạng thái |
 |---|---|---|
@@ -11,7 +11,7 @@ Trang chủ là một cảnh thế giới vẽ tay. Mỗi ngôi nhà là một k
 | 🧩 Ghép Hình | Bé Ghép Hình | Có |
 | 🦒 Vườn Thú | Bé Học Nhận Biết | Có |
 | 🎵 Âm Nhạc | Âm thanh thiên nhiên | Có |
-| 📖 Kể Chuyện | Bé Nghe Kể Chuyện | Sắp có |
+| 📚 Học Tập | Đếm số và chữ cái tiếng Việt | Có |
 
 ### Bé Ghép Hình
 - Chọn số mảnh (2, 3, 4 hoặc 6) rồi chọn tranh. Tranh là các tranh tô màu, đã có màu: chỗ nào bé đã tô thì giữ màu của bé (tranh bé đã tô có dấu 🎨 và đứng đầu danh sách), còn lại app tự tô.
@@ -26,6 +26,11 @@ Trang chủ là một cảnh thế giới vẽ tay. Mỗi ngôi nhà là một k
 ### Âm thanh thiên nhiên (Âm Nhạc)
 - Chạm chó, mèo, bò, cừu, gà, vịt, ếch hoặc cú trên đồng cỏ để nghe tiếng kêu. Cảnh xếp lại khi xoay màn hình.
 - Nút 🔊 bật/tắt âm thanh. Phông nền và các clip tiếng kêu được lưu để chơi offline.
+
+### Học tập
+- **Đếm số** từ 1 đến 10. Chọn số rồi chạm từng quả táo. Mỗi quả chỉ được tính một lần và hiện số thứ tự khi đã đếm. Nút **Đếm lại** bắt đầu lại với cùng số quả táo.
+- **Chữ cái** gồm 29 chữ cái tiếng Việt. Chạm vào một chữ để xem dạng in hoa, in thường và nghe tên chữ theo bảng trong [Văn bản hợp nhất 02/VBHN-BGDĐT](https://thuvienphapluat.vn/van-ban/Giao-duc/Van-ban-hop-nhat-02-VBHN-BGDDT-2024-Thong-tu-Danh-muc-thiet-bi-day-hoc-toi-thieu-cap-Tieu-hoc-608933.aspx).
+- Giọng đọc số và tên chữ có sẵn để học offline.
 
 ### Bé Vẽ Vui
 - Chạm vào tranh là mở màn tô toàn màn hình. Nút 🏠 to ở góc trái để về trang chủ (nút Back của điện thoại cũng được).
@@ -44,12 +49,13 @@ Trang chủ là một cảnh thế giới vẽ tay. Mỗi ngôi nhà là một k
 |---|---|
 | `index.html`, `styles.css` | Giao diện |
 | `app.js` | Khung app: nút dùng chung, router, offline |
-| `src/router.js` | Router theo hash: `#/` (trang chủ thế giới), `#/ve` và `#/ve/<id>` (tô màu), `#/ghep-hinh` và `#/ghep-hinh/<id>` (ghép hình), `#/nhan-biet` và `#/nhan-biet/tim` (vườn thú), `#/am-nhac` (âm thanh thiên nhiên). Mỗi khu tải lần đầu khi bé vào |
+| `src/router.js` | Router theo hash: `#/` (trang chủ thế giới), `#/ve` và `#/ve/<id>` (tô màu), `#/ghep-hinh` và `#/ghep-hinh/<id>` (ghép hình), `#/nhan-biet` và `#/nhan-biet/tim` (vườn thú), `#/am-nhac` (âm thanh thiên nhiên), `#/hoc-tap` và `#/hoc-tap/chu-cai` (học tập). Mỗi khu tải lần đầu khi bé vào |
 | `src/shared/` | Dùng chung cho mọi khu: âm thanh và nhạc, giọng đọc tiếng Việt, màn khen, lưu dữ liệu |
 | `src/zones/hub/` | Trang chủ: cảnh thế giới SVG (bố cục ngang và dọc) và danh sách ngôi nhà trong `world.js` |
 | `src/zones/ve/` | Khu tô màu (Bé Vẽ Vui) |
 | `src/zones/nhan-biet/` | Khu Vườn Thú. Hình con vật là SVG vẽ trong `animals.js` (thêm con mới: thêm một mục vào danh sách) |
 | `src/zones/am-nhac/` | Cảnh thiên nhiên và phát tiếng con vật |
+| `src/zones/hoc-tap/` | Học đếm số và tên chữ cái tiếng Việt |
 | `src/zones/ghep-hinh/` | Khu ghép hình. Tranh màu được vẽ ngay trên máy từ nét vẽ và file vùng tô (`src/shared/picture.js`) |
 | `src/pages.js` | Định dạng file vùng tô (dùng chung cho app và công cụ build) |
 | `data/drawings.js` | Danh sách tranh và danh mục |
@@ -75,7 +81,7 @@ Lần đầu mở app (có mạng), service worker lưu toàn bộ code của m�
 ### Thêm khu mới
 1. Tạo `src/zones/<tên>/<tên>.js` export `show(rest)` và `leave()`, thêm phần HTML của khu vào `index.html` (để `hidden`).
 2. Đăng ký trong `app.js`: `registerZone("<tên>", () => import(...))`.
-3. Trong `src/zones/hub/world.js`, đặt `route: "<tên>"` cho ngôi nhà tương ứng (nhà có `route: null` là nhà đang "ngủ").
+3. Trong `src/zones/hub/world.js`, đặt `route: "<tên>"` cho ngôi nhà tương ứng.
 4. Thêm các file mới vào `SHELL_FILES` trong `sw.js` và tăng `APP_VERSION`.
 
 ## Thêm hoặc sửa tranh
@@ -92,7 +98,7 @@ Import repository vào Vercel (hoặc GitHub Pages). Không cần build command,
 Tranh SVG trong `assets/coloring` là minh họa vector đơn giản tạo riêng cho dự án; nhóm "Nhân vật" là mascot nguyên bản. Cảnh thế giới ở trang chủ (`world.js`) và 48 con vật ở Vườn Thú (`animals.js`) cũng là hình vẽ nguyên bản cho dự án. Nếu muốn đưa nhân vật có bản quyền vào bản phát hành công khai, cần có quyền sử dụng artwork phù hợp.
 
 ## Nguồn giọng đọc
-Các clip trong `assets/voice/be.m4a` được tạo bằng [Piper VAIS 1000](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/vi/vi_VN/vais1000/medium/MODEL_CARD), huấn luyện trên bộ dữ liệu VAIS 1000 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Vị trí từng câu trong tệp được khai báo ở `src/shared/voice-clips.js`.
+Các clip trong `assets/voice/be.m4a` và `assets/voice/hoc-tap.m4a` được tạo bằng [Piper VAIS 1000](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/vi/vi_VN/vais1000/medium/MODEL_CARD), huấn luyện trên bộ dữ liệu VAIS 1000 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Vị trí từng đoạn được khai báo ở `src/shared/voice-clips.js` và `src/shared/learning-clips.js`.
 
 ## Nguồn tiếng con vật
 

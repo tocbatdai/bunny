@@ -1,6 +1,5 @@
 // Thế Giới Của Bé – the home screen (#/): a world scene where each house is a zone.
-// Tap a house: it bounces, says its name, then opens. Sleeping houses ("coming soon") wobble
-// and say so instead.
+// Tap a house: it bounces, says its name, then opens.
 import { $ } from "../../shared/dom.js";
 import { tone, unlockAudio } from "../../shared/sound.js";
 import { sayVietnamese } from "../../shared/voice.js";
@@ -33,10 +32,8 @@ export function leave() {
 function tapHouse(el) {
   const h = HOUSES.find((x) => x.id === el.dataset.house); if (!h || opening) return;
   unlockAudio();
-  const anim = h.route ? "bounce" : "wobble";
-  el.classList.remove("bounce", "wobble"); void el.getBoundingClientRect(); el.classList.add(anim);
+  el.classList.remove("bounce"); void el.getBoundingClientRect(); el.classList.add("bounce");
   sayVietnamese(h.say);
-  if (!h.route) { tone(330, { dur: 0.25, vol: 0.05, slide: 0.7, type: "triangle" }); return; }
   [523.25, 659.25, 783.99].forEach((f, i) => tone(f, { dur: 0.22, vol: 0.05, delay: i * 0.09, type: "triangle" }));
   opening = setTimeout(() => { opening = 0; navigate(h.route); }, OPEN_DELAY);
 }
@@ -45,4 +42,4 @@ $("#world-scene").addEventListener("keydown", (e) => {
   if (e.key !== "Enter" && e.key !== " ") return;
   const el = e.target.closest("[data-house]"); if (el) { e.preventDefault(); tapHouse(el); }
 });
-$("#world-scene").addEventListener("animationend", (e) => e.target.classList.remove("bounce", "wobble"));
+$("#world-scene").addEventListener("animationend", (e) => e.target.classList.remove("bounce"));

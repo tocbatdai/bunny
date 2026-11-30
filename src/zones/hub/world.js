@@ -3,20 +3,20 @@
 // The scene is drawn with preserveAspectRatio "slice", so it always fills the screen; houses
 // stay inside a safe area that remains visible from 4:3 tablets to 21:9 phones.
 
-// Zones: `route` is where a tap goes; houses without one are asleep ("coming soon").
+// Zones: `route` is where a tap goes.
 export const HOUSES = [
   { id: "ve", label: "Vẽ Vui", say: "Bé Vẽ Vui", route: "ve" },
   { id: "ghep-hinh", label: "Ghép Hình", say: "Bé Ghép Hình", route: "ghep-hinh" },
   { id: "nhan-biet", label: "Vườn Thú", say: "Vườn thú", route: "nhan-biet" },
   { id: "am-nhac", label: "Âm Nhạc", say: "Nhà âm nhạc", route: "am-nhac" },
-  { id: "ke-chuyen", label: "Kể Chuyện", say: "Thư viện kể chuyện. Sắp có rồi!", route: null },
+  { id: "hoc-tap", label: "Học Tập", say: "Học tập", route: "hoc-tap" },
 ];
 
 // Bottom-centre position and scale of each house (house art is 300 wide, 320 tall, ground at y=320).
 const LAYOUTS = {
   landscape: {
     w: 1600, h: 900, plaza: [800, 660],
-    houses: { ve: [380, 565, 1], "ghep-hinh": [800, 470, 0.9], "nhan-biet": [1220, 565, 1], "am-nhac": [600, 772, 0.78], "ke-chuyen": [1000, 772, 0.78] },
+    houses: { ve: [380, 565, 1], "ghep-hinh": [800, 470, 0.9], "nhan-biet": [1220, 565, 1], "am-nhac": [600, 772, 0.78], "hoc-tap": [1000, 772, 0.78] },
     trees: [[585, 470, 1], [1015, 470, 1], [110, 560, 1.2], [1490, 560, 1.2], [1430, 830, 0.9], [210, 860, 0.8]],
     pines: [[640, 300, 0.75], [960, 300, 0.75], [520, 330, 0.7], [1080, 330, 0.7]],
     pond: [300, 790, 150, 46], sun: [1330, 165], rainbow: [800, 400, 330],
@@ -25,7 +25,7 @@ const LAYOUTS = {
   },
   portrait: {
     w: 900, h: 1600, plaza: [450, 840],
-    houses: { ve: [245, 650, 0.95], "ghep-hinh": [655, 650, 0.95], "nhan-biet": [245, 1060, 0.95], "am-nhac": [655, 1060, 0.95], "ke-chuyen": [450, 1420, 0.95] },
+    houses: { ve: [245, 650, 0.95], "ghep-hinh": [655, 650, 0.95], "nhan-biet": [245, 1060, 0.95], "am-nhac": [655, 1060, 0.95], "hoc-tap": [450, 1420, 0.95] },
     trees: [[450, 600, 0.75], [110, 1300, 1], [800, 1300, 0.9], [80, 830, 0.8], [830, 830, 0.8]],
     pines: [[150, 410, 0.7], [750, 410, 0.7], [450, 400, 0.8]],
     pond: [450, 1545, 160, 40], sun: [740, 250], rainbow: [450, 520, 260],
@@ -88,15 +88,17 @@ const ART = {
     <path d="M124 316V236Q150 210 176 236V316Z" fill="#ff9f43" ${K}/>
     <circle cx="94" cy="214" r="17" fill="#bfe7ff" ${K}/><circle cx="206" cy="214" r="17" fill="#bfe7ff" ${K}/>`,
 
-  // Thư viện kể chuyện: house with an open book for a roof and book shelves in the windows.
-  "ke-chuyen": () => `
-    <rect x="55" y="168" width="190" height="148" rx="10" fill="#fff3d6" ${K}/>
-    <path d="M150 112Q92 80 24 100V176Q92 160 150 190Q208 160 276 176V100Q208 80 150 112Z" fill="#42a5f5" ${K}/>
-    <path d="M150 100Q96 66 36 86V160Q96 146 150 176Z" fill="#fff" ${K}/><path d="M150 100Q204 66 264 86V160Q204 146 150 176Z" fill="#fff" ${K}/>
-    <path d="M58 104Q100 96 132 112M58 124Q100 116 132 132M168 112Q200 96 242 104M168 132Q200 116 242 124" fill="none" stroke="#c9bfd3" stroke-width="4" stroke-linecap="round"/>
-    <path d="M126 316V250Q150 226 174 250V316Z" fill="#ef5350" ${K}/>
-    ${[[72, 208], [180, 208]].map(([x, y]) => `<rect x="${x}" y="${y}" width="48" height="44" rx="5" fill="#fff" ${K}/>
-      <rect x="${x + 7}" y="${y + 12}" width="8" height="28" fill="#ef5350"/><rect x="${x + 17}" y="${y + 8}" width="8" height="32" fill="#8bc34a"/><rect x="${x + 27}" y="${y + 14}" width="8" height="26" fill="#ffd54f"/><rect x="${x + 37}" y="${y + 10}" width="6" height="30" fill="#ab82d6"/>`).join("")}`,
+  // Nhà học tập: a schoolhouse with a chalkboard over its door.
+  "hoc-tap": () => `
+    <rect x="54" y="155" width="192" height="161" rx="10" fill="#fff0bf" ${K}/>
+    <path d="M31 166L150 66L269 166Z" fill="#4fb891" ${K}/>
+    <path d="M150 65V34L200 40L150 53" fill="#ff9f43" ${K}/>
+    <rect x="91" y="130" width="118" height="67" rx="12" fill="#315a4e" ${K}/>
+    <text x="150" y="177" fill="#fff7d2" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-size="40" font-weight="900" aria-hidden="true">A 1</text>
+    <path d="M122 316V246Q150 221 178 246V316Z" fill="#ff9f43" ${K}/>
+    <circle cx="164" cy="280" r="5" fill="${INK}"/>
+    <rect x="65" y="222" width="44" height="48" rx="8" fill="#bfe7ff" ${K}/><path d="M87 222V270M65 246H109" fill="none" ${K}/>
+    <rect x="191" y="222" width="44" height="48" rx="8" fill="#bfe7ff" ${K}/><path d="M213 222V270M191 246H235" fill="none" ${K}/>`,
 };
 
 /* --------------------------------------------------------- scenery parts */
@@ -118,12 +120,10 @@ const duck = (x, y) => `<g transform="translate(${x} ${y})"><g class="w-duck">
 
 function house(h, [x, y, s]) {
   const lw = h.label.length * 15 + 36;
-  const asleep = !h.route;
   return `<g transform="translate(${x - 150 * s} ${y - 320 * s}) scale(${s})">
-    <g class="house${asleep ? " asleep" : ""}" data-house="${h.id}" role="button" tabindex="0" aria-label="${h.say}">
+    <g class="house" data-house="${h.id}" role="button" tabindex="0" aria-label="${h.say}">
       <rect x="-10" y="20" width="320" height="345" fill="transparent"/>
       <g class="house-body">${ART[h.id]()}</g>
-      ${asleep ? `<g class="zzz" aria-hidden="true"><text x="236" y="70">z</text><text x="258" y="46">z</text><text x="280" y="22">z</text></g>` : ""}
       <rect x="${150 - lw / 2}" y="326" width="${lw}" height="38" rx="19" fill="#fff" ${K}/>
       <text class="house-label" x="150" y="353">${h.label}</text>
     </g></g>`;

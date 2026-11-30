@@ -1,11 +1,16 @@
 // Use bundled speech for the lines whose pronunciation differs across system voices.
 import { audioContext, onSoundOff, soundOn } from "./sound.js";
 import { speechClips } from "./voice-clips.js";
+import { learningClips } from "./learning-clips.js";
 
 const VIETNAMESE_LOCALE = "vi-VN";
-const CLIP_URL = "assets/voice/be.m4a";
+const recordings = [
+  { url: "assets/voice/be.m4a", clips: speechClips },
+  { url: "assets/voice/hoc-tap.m4a", clips: learningClips },
+];
+const clipBuffers = new Map();
 let viVoice = null, speaking = null;
-let clipBufferPromise, clipSource, speechRequest = 0;
+let clipSource, speechRequest = 0;
 function findVietnameseVoice() {
   if (!("speechSynthesis" in window)) return null;
   const locale = (v) => (v.lang || "").replace(/_/g, "-").toLowerCase();
@@ -21,20 +26,21 @@ if ("speechSynthesis" in window) {
   try { speechSynthesis.addEventListener("voiceschanged", findVietnameseVoice); } catch { speechSynthesis.onvoiceschanged = findVietnameseVoice; }
 }
 
-async function playClip([offset, duration], request) {
+async function playClip(url, [offset, duration], request) {
   try {
     const context = audioContext();
     if (!context) return;
-    if (!clipBufferPromise) {
-      clipBufferPromise = fetch(CLIP_URL).then((response) => {
+    if (!clipBuffers.has(url)) {
+      const promise = fetch(url).then((response) => {
         if (!response.ok) throw new Error(`Speech audio: ${response.status}`);
         return response.arrayBuffer();
       }).then((bytes) => context.decodeAudioData(bytes)).catch((error) => {
-        clipBufferPromise = null;
+        clipBuffers.delete(url);
         throw error;
       });
+      clipBuffers.set(url, promise);
     }
-    const buffer = await clipBufferPromise;
+    const buffer = await clipBuffers.get(url);
     if (request !== speechRequest || !soundOn()) return;
 
     const source = context.createBufferSource();
@@ -52,10 +58,12 @@ async function playClip([offset, duration], request) {
 export function sayVietnamese(text) {
   if (!soundOn()) return;
   stopSpeaking();
-  const clip = speechClips.get(text);
-  if (clip) {
-    playClip(clip, speechRequest);
-    return;
+  for (const { url, clips } of recordings) {
+    const clip = clips.get(text);
+    if (clip) {
+      playClip(url, clip, speechRequest);
+      return;
+    }
   }
 
   const voice = viVoice || findVietnameseVoice();
