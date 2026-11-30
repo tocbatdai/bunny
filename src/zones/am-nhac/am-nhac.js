@@ -1,13 +1,15 @@
 // Nhà âm nhạc – Bé Khám Phá Âm Thanh.
-//   #/am-nhac       pick a toy: the piano or the fun mic
+//   #/am-nhac       pick a musical toy
 //   #/am-nhac/dan   piano: play freely, or follow a song (the next key to press lights up)
 //   #/am-nhac/mic   fun mic (see mic.js)
+//   #/am-nhac/ban-nhac   animal percussion (see band.js)
 // Notes are synthesised (no sound files). Songs are traditional public-domain melodies, notes only.
 import { $ } from "../../shared/dom.js";
 import { piano, unlockAudio, bindSoundButton } from "../../shared/sound.js";
 import { showPraise, hidePraise } from "../../shared/praise.js";
 import { navigate, back } from "../../router.js";
 import { showMic, hideMic } from "./mic.js";
+import { bandMenuArt, showBand, hideBand } from "./band.js";
 
 // White keys C4..C5 (indexes 0..7, each with a colour strip), then the black keys (8..12).
 const WHITE = [
@@ -38,14 +40,15 @@ const state = { song: null, step: 0, demo: 0 };
 
 /* ------------------------------------------------------------- zone API */
 export function show([toy]) {
-  $("#music").hidden = false;
-  closePiano(); hideMic();
+  $("#music").hidden = toy === "ban-nhac";
+  closePiano(); hideMic(); hideBand();
   if (toy === "dan") openPiano();
   else if (toy === "mic") showMic();
+  else if (toy === "ban-nhac") showBand();
   else if (toy) navigate("am-nhac", { replace: true });
 }
 export function leave() {
-  closePiano(); hideMic();
+  closePiano(); hideMic(); hideBand();
   $("#music").hidden = true;
 }
 
@@ -65,7 +68,8 @@ const MIC_ART = `<svg viewBox="0 0 200 160" aria-hidden="true">
   <path d="M30 40Q20 60 30 80M44 48Q38 60 44 72M170 40Q180 60 170 80M156 48Q162 60 156 72" fill="none" stroke="#ff9f43" stroke-width="5" stroke-linecap="round"/></svg>`;
 $("#music-menu").innerHTML = `
   <button class="music-pick" type="button" data-go="dan">${PIANO_ART}<span>Đàn piano</span></button>
-  <button class="music-pick" type="button" data-go="mic">${MIC_ART}<span>Mic vui</span></button>`;
+  <button class="music-pick" type="button" data-go="mic">${MIC_ART}<span>Mic vui</span></button>
+  <button class="music-pick" type="button" data-go="ban-nhac">${bandMenuArt}<span>Ban nhạc thú</span></button>`;
 $("#music-menu").addEventListener("click", (e) => {
   const b = e.target.closest("[data-go]"); if (!b) return;
   unlockAudio(); navigate("am-nhac/" + b.dataset.go);

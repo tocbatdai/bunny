@@ -203,6 +203,11 @@ button:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
 }
 .music-pick svg { width: 100%; max-width: 260px; height: auto; }
 .music-pick:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--shadow); }
+.band-menu-art {
+  width: min(100%, 260px); aspect-ratio: 5 / 4; display: grid; place-content: center;
+  grid-template-columns: repeat(2, 36%); grid-template-rows: repeat(2, 48%);
+}
+.band-menu-art svg { width: 100%; height: 100%; }
 
 /* ---------- music: piano ---------- */
 .song-picks { flex: 1; min-width: 0; display: flex; justify-content: center; gap: 8px; overflow-x: auto; scrollbar-width: none; }
@@ -277,6 +282,49 @@ button:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
 .voice-btn.playing { box-shadow: 0 0 0 5px #ffd54f, 0 6px 0 5px #c9a227; }
 .mic-msg { flex: none; margin: 0; text-align: center; font-size: 20px; }
 @media (orientation: landscape) and (max-height: 560px) { .mic-controls .round-btn.big { width: 64px; height: 64px; font-size: 30px; } }
+
+/* ---------- music: animal band ---------- */
+.band { background: radial-gradient(ellipse at 50% 100%, #ffefda, #f8f2ff 75%); }
+.band-stage {
+  flex: 1; min-height: 0; width: min(100%, 1260px); max-height: 480px; margin: auto;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr);
+  gap: clamp(8px, 1.8vw, 24px); padding: clamp(4px, 1.4vw, 20px); touch-action: none;
+}
+.band-pad {
+  position: relative; min-height: 0; min-width: 0; padding: clamp(6px, 1.5vw, 20px);
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center;
+  border: 3px solid #fff; border-radius: clamp(16px, 3vw, 34px);
+  background: var(--pad-color); box-shadow: 0 7px 0 #4a3f5530; overflow: hidden;
+  font-weight: 900; cursor: pointer; touch-action: none;
+}
+.band-pad-art { position: relative; display: grid; place-items: center; width: 100%; min-height: 0; }
+.band-pad-art svg { width: 100%; height: 100%; max-width: 340px; max-height: 340px; }
+.band-instrument {
+  position: absolute; right: 4%; bottom: 3%; display: grid; place-items: center;
+  width: 1.6em; aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: 0 3px 0 #4a3f5524;
+  font-size: clamp(20px, 4.3vmin, 44px); line-height: 1;
+}
+.band-pad-name { font-size: clamp(19px, 3.6vmin, 38px); }
+.band-pad.playing { animation: band-flash .36s ease-out; }
+.band-pad.playing svg { animation: band-jump .36s ease-out; }
+@keyframes band-flash { 18% { box-shadow: 0 3px 0 #4a3f5530, inset 0 0 0 8px #fff9; } }
+@keyframes band-jump { 32% { transform: translateY(-5%) rotate(-6deg) scale(1.055); } }
+.band-controls { display: flex; justify-content: center; flex: none; padding: 4px 0 8px; }
+.band-beat {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 58px;
+  padding: 8px 24px; border: 2px solid #e4dcf4; border-radius: 999px; background: #fff;
+  box-shadow: 0 5px 0 #e4dcf4; font-size: clamp(18px, 3vmin, 24px); font-weight: 900;
+  cursor: pointer; touch-action: manipulation;
+}
+.band-beat span { font-size: 1.4em; line-height: 1; }
+.band-beat[aria-pressed="true"] { color: #fff; background: #6450ba; border-color: #6450ba; box-shadow: 0 5px 0 #4f3d9b; }
+.band-beat:active { transform: translateY(3px); }
+@media (orientation: portrait) {
+  .band-stage {
+    width: min(100%, 900px); max-height: 950px;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+}
 
 /* ---------- praise ---------- */
 .praise { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(60, 45, 75, .55); }

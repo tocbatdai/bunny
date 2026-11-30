@@ -28,6 +28,7 @@ Trang chủ là một cảnh thế giới vẽ tay. Mỗi ngôi nhà là một k
   - 🎵 chơi tự do; ⭐ 🐑 🐮 là 3 bài (giai điệu dân gian đã hết bản quyền, chỉ có nhạc, không có lời): phím cần nhấn tiếp theo sáng màu và có ngôi sao, nhấn đúng thì bài đi tiếp, nhấn phím khác vẫn có tiếng. Nút 👂 nghe bài mẫu. Chơi hết bài thì có lời khen.
 - 🎤 **Mic vui**: bạn thú trên sân khấu nhảy theo giọng bé, đèn sáng và sao bay khi bé hát to (chạm bạn thú để đổi bạn khác). Nút 🔴 thu 5 giây rồi nghe lại bằng 🙂 giọng bé, 🐭 giọng chuột, 🐻 giọng gấu, 🏔️ giọng vọng.
   - Cần cho phép dùng micro. Tiếng chỉ nằm trong máy, không gửi đi, không lưu lại; micro tắt ngay khi thu xong và khi rời màn hình.
+- 🥁 **Ban nhạc thú**: chạm Voi, Khỉ, Vịt hoặc Vẹt để chơi trống trầm, trống nhỏ, maracas hoặc chuông. Nút ♫ **Nhịp nền** bật/tắt phần đệm.
 
 ### Bé Vẽ Vui
 - Chạm vào tranh là mở màn tô toàn màn hình. Nút 🏠 to ở góc trái để về trang chủ (nút Back của điện thoại cũng được).
@@ -51,7 +52,7 @@ Trang chủ là một cảnh thế giới vẽ tay. Mỗi ngôi nhà là một k
 | `src/zones/hub/` | Trang chủ: cảnh thế giới SVG (bố cục ngang và dọc) và danh sách ngôi nhà trong `world.js` |
 | `src/zones/ve/` | Khu tô màu (Bé Vẽ Vui) |
 | `src/zones/nhan-biet/` | Khu Vườn Thú. Hình con vật là SVG vẽ trong `animals.js` (thêm con mới: thêm một mục vào danh sách) |
-| `src/zones/am-nhac/` | Khu Âm Nhạc: đàn piano và các bài trong `am-nhac.js`, Mic vui trong `mic.js` |
+| `src/zones/am-nhac/` | Khu Âm Nhạc: đàn piano trong `am-nhac.js`, Mic vui trong `mic.js`, Ban nhạc thú trong `band.js` |
 | `src/zones/ghep-hinh/` | Khu ghép hình. Tranh màu được vẽ ngay trên máy từ nét vẽ và file vùng tô (`src/shared/picture.js`) |
 | `src/pages.js` | Định dạng file vùng tô (dùng chung cho app và công cụ build) |
 | `data/drawings.js` | Danh sách tranh và danh mục |
