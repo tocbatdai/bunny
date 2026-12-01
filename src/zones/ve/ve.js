@@ -207,6 +207,7 @@ function praise() {
   if (!state.page) return;
   showPraise(PRAISE[Math.floor(Math.random() * PRAISE.length)], {
     onStay: startMusic,
+    onClose: () => { if (state.page) startMusic(); },
     onNext: () => {
       const list = pictureList(), i = list.findIndex((d) => d.id === state.drawing?.id);
       navigate("ve/" + list[(i + 1) % list.length].id, { replace: true });

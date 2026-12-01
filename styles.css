@@ -342,7 +342,7 @@ button:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
 }
 
 /* ---------- praise ---------- */
-.praise { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(60, 45, 75, .55); }
+.praise { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(60, 45, 75, .55); touch-action: manipulation; }
 .praise-card { position: relative; z-index: 2; width: min(420px, 94vw); padding: 28px 22px 26px; border-radius: 32px; background: #fffaf7; text-align: center; animation: pop .4s cubic-bezier(.2, 1.4, .4, 1) both; }
 .praise-mascot { font-size: 84px; line-height: 1.15; animation: bounce .9s ease-in-out infinite alternate; }
 .praise-card h2 { margin: 8px 0 4px; font-size: 40px; font-weight: 900; color: var(--pink); }

@@ -115,6 +115,6 @@ function praise() {
     stayIcon: "🦒", stayLabel: "Xem các con vật",
     onStay: () => back("nhan-biet"),
     onNext: nextQuestion,
-    onClose: () => { if (!$("#quiz").hidden) nextQuestion(); },   // closed with Esc: keep playing
+    onClose: () => { if (!$("#quiz").hidden) nextQuestion(); },
   });
 }
