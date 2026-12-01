@@ -19,7 +19,7 @@ Trang chủ là một cảnh thế giới vẽ tay. Chạm vào một ngôi nhà
 - Ghép xong cả tranh thì có lời khen; nút 🔁 ghép lại tranh đó, ➡️ sang tranh kế.
 
 ### Bé Học Nhận Biết (Vườn Thú)
-- 48 con vật vẽ màu: mèo, chó, gà, vịt, bò, lợn, voi, khỉ, ếch, cá, rùa, chim cánh cụt, cá chép, cá hề, cá nóc, cá vàng, sao biển, rồng, hổ, cá đuối, ngựa, dê, cừu, trâu, thỏ, sư tử, hươu cao cổ, gấu, bướm, cá heo, ngỗng, chuột, ngựa vằn, gấu trúc, cá sấu, rắn, hà mã, tê giác, chuột túi, vẹt, cú, công, ong, kiến, ốc sên, cá voi, bạch tuộc, cua. 36 con sau cũng có bản tranh tô màu (nhóm Động vật).
+- Cả 48 con vật ở Vườn Thú đều có tranh tô màu trong nhóm **Động vật** của Bé Vẽ Vui.
 - Chạm con vật thì nó nhảy lên và giọng đọc tên kèm tiếng kêu ("Con mèo. Meo meo!").
 - Nút 🎯 **Tìm con vật**: giọng hỏi "Con vịt đâu?". Lúc đầu 2 lựa chọn, đúng 3 lần thì 3 lựa chọn, đúng 8 lần thì 4. Chọn sai thì giọng nói tên con bé vừa chạm rồi hỏi lại. Nút 👂 nghe lại câu hỏi. Cứ đúng 5 lần thì có lời khen.
 
@@ -33,7 +33,7 @@ Trang chủ là một cảnh thế giới vẽ tay. Chạm vào một ngôi nhà
 - Giọng đọc số và tên chữ có sẵn để học offline.
 
 ### Bé Vẽ Vui
-- Bộ 28 tranh cho bé 2–3 tuổi, mỗi tranh có 1–5 vùng tô, nét đậm và nền trắng. Tranh cũ và màu bé đã tô vẫn dùng được trong Bé Ghép Hình.
+- Bộ 65 tranh cho bé 2–3 tuổi, mỗi tranh có 1–5 vùng tô, nét đậm và nền trắng. Tranh cũ và màu bé đã tô vẫn dùng được trong Bé Ghép Hình.
 - Chạm vào tranh là mở màn tô toàn màn hình. Nút 🏠 to ở góc trái để về trang chủ (nút Back của điện thoại cũng được).
 - 12 màu lớn, dễ chạm. Chạm một vùng là tô cả vùng, chạm lên nét vẽ thì tự chọn vùng gần nhất.
 - Nút ↶ quay lại bước trước. Nút ↺ phải **giữ** khoảng 1 giây mới xóa hết màu, bấm nhầm không sao.

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440">
+  <style>
+    [data-region] { fill: #fff; stroke: #292533; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+    .line { fill: none; stroke: #292533; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+    .dot { fill: #292533; }
+  </style>
+  <path data-region="1" d="M128 203C104 147 134 69 220 69C306 69 336 147 312 203C324 228 356 239 385 228C411 218 419 245 401 259C371 280 332 265 309 244C326 274 354 291 379 292C405 293 405 317 382 321C349 327 315 307 290 278C308 317 327 334 343 345C365 362 350 384 329 373C299 355 277 329 269 304C274 344 275 375 259 384C243 393 229 379 233 362C235 343 230 329 220 320C210 329 205 343 207 362C211 379 197 393 181 384C165 375 166 344 171 304C163 329 141 355 111 373C90 384 75 362 97 345C113 334 132 317 150 278C125 307 91 327 58 321C35 317 35 293 61 292C86 291 114 274 131 244C108 265 69 280 39 259C21 245 29 218 55 228C84 239 116 228 128 203Z"/>
+  <ellipse data-region="1" cx="220" cy="267" rx="49" ry="38"/>
+  <circle class="dot" cx="176" cy="161" r="12"/>
+  <circle class="dot" cx="264" cy="161" r="12"/>
+  <path class="line" d="M195 198q25 27 50 0"/>
+</svg>
