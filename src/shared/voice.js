@@ -6,7 +6,7 @@ import { learningClips } from "./learning-clips.js";
 const VIETNAMESE_LOCALE = "vi-VN";
 const recordings = [
   { url: "assets/voice/be.m4a", clips: speechClips },
-  { url: "assets/voice/dem-so.wav", clips: learningClips },
+  { url: "assets/voice/dem-so-vi.wav", clips: learningClips },
 ];
 const clipBuffers = new Map();
 let viVoice = null, speaking = null;

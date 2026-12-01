@@ -100,7 +100,11 @@ Import repository vào Vercel (hoặc GitHub Pages). Không cần build command,
 Tranh SVG trong `assets/coloring` là minh họa vector đơn giản tạo riêng cho dự án; nhóm "Nhân vật" là mascot nguyên bản. Cảnh thế giới ở trang chủ (`world.js`) và 48 con vật ở Vườn Thú (`animals.js`) cũng là hình vẽ nguyên bản cho dự án. Nếu muốn đưa nhân vật có bản quyền vào bản phát hành công khai, cần có quyền sử dụng artwork phù hợp.
 
 ## Nguồn giọng đọc
-Các clip trong `assets/voice/be.m4a` và `assets/voice/dem-so.wav` được tạo từ giọng [Piper VAIS 1000](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/vi/vi_VN/vais1000/medium/MODEL_CARD), huấn luyện trên bộ dữ liệu VAIS 1000 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Bản đếm số đã được kéo chậm. Vị trí từng đoạn được khai báo ở `src/shared/voice-clips.js` và `src/shared/learning-clips.js`.
+Các clip trong `assets/voice/be.m4a` và lời gọi “Học tập” được tạo từ giọng tổng hợp huấn luyện trên bộ dữ liệu VAIS 1000. [Piper VAIS 1000](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/vi/vi_VN/vais1000/medium/MODEL_CARD) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Giọng đọc số trong `assets/voice/dem-so-vi.wav` là bản thu của Penn Zero MSSJ cho Lingua Libre. Các đoạn đã được cân âm lượng và giữ nguyên tốc độ đọc. [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) · [một](https://commons.wikimedia.org/wiki/File:LL-Q9199_(vie)-Penn_Zero_MSSJ-m%E1%BB%99t.wav), [hai](https://commons.wikimedia.org/wiki/File:LL-Q9199_(vie)-Penn_Zero_MSSJ-hai.wav), [ba](https://commons.wikimedia.org/wiki/File:LL-Q9199_(vie)-Penn_Zero_MSSJ-ba.wav), [bốn](https://commons.wikimedia.org/wiki/File:LL-Q9199_(vie)-Penn_Zero_MSSJ-b%E1%BB%91n.wav), [năm](https://commons.wikimedia.org/wiki/File:LL-Q9199_(vie)-Penn_Zero_MSSJ-n%C4%83m.wav), [sáu](https://commons.wikimedia.org/wiki/File:LL-Q9199_(vie)-Penn_Zero_MSSJ-s%C3%A1u.wav), [bảy](https://commons.wikimedia.org/wiki/File:LL-Q9199_(vie)-Penn_Zero_MSSJ-b%E1%BA%A3y.wav), [tám](https://commons.wikimedia.org/wiki/File:LL-Q9199_(vie)-Penn_Zero_MSSJ-t%C3%A1m.wav), [chín](https://commons.wikimedia.org/wiki/File:LL-Q9199_(vie)-Penn_Zero_MSSJ-ch%C3%ADn.wav), [mười](https://commons.wikimedia.org/wiki/File:LL-Q9199_(vie)-Penn_Zero_MSSJ-m%C6%B0%E1%BB%9Di.wav)
+
+Vị trí từng đoạn được khai báo trong `src/shared/voice-clips.js` và `src/shared/learning-clips.js`.
 
 ## Nguồn tiếng con vật
 

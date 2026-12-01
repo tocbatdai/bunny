@@ -3,9 +3,9 @@
 // - Pictures (assets/): cache-first; a picture is stored the first time it is opened.
 // Bump APP_VERSION when app code changes, ART_VERSION after re-running tools/build.html or changing
 // pictures, so installed devices fetch the new files (pictures are not re-downloaded for code changes).
-const APP_VERSION = "26", ART_VERSION = "5";
+const APP_VERSION = "27", ART_VERSION = "5";
 const SHELL = `bvv-shell-v${APP_VERSION}`, ART = `bvv-art-v${ART_VERSION}`;
-const VOICE_ASSETS = ["assets/voice/be.m4a", "assets/voice/dem-so.wav"];
+const VOICE_ASSETS = ["assets/voice/be.m4a", "assets/voice/dem-so-vi.wav"];
 const NATURE_ASSETS = ["meadow.jpg", "bo.mp3", "cho.mp3", "cu.mp3", "cuu.mp3", "ech.mp3", "ga.mp3", "meo.mp3", "vit.mp3"]
   .map((file) => `assets/nature/${file}`);
 // Every code module is listed, zones included, so all zones also work offline.
