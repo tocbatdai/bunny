@@ -7,6 +7,7 @@ import { registerZone, startRouter, onRoute, currentPath, back } from "./src/rou
 
 registerZone("", () => import("./src/zones/hub/hub.js"));
 registerZone("ve", () => import("./src/zones/ve/ve.js"));
+registerZone("ve-tu-do", () => import("./src/zones/ve-tu-do/ve-tu-do.js"));
 registerZone("ghep-hinh", () => import("./src/zones/ghep-hinh/ghep-hinh.js"));
 registerZone("nhan-biet", () => import("./src/zones/nhan-biet/nhan-biet.js"));
 registerZone("am-nhac", () => import("./src/zones/am-nhac/am-nhac.js"));
@@ -29,8 +30,8 @@ startRouter("");
 if ("serviceWorker" in navigator && (location.hostname !== "localhost" || location.search.includes("sw=1"))) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
   // A new version took over: reload to use it, but never in the middle of a game
-  // (deeper than a zone's start screen): wait until the child is back there.
-  const resting = (path) => path.length <= 1;
+  // (beyond a zone's picker, or in free drawing): wait until the child is back there.
+  const resting = (path) => path.length <= 1 && path[0] !== "ve-tu-do";
   let reloadPending = false;
   onRoute((path) => { if (reloadPending && resting(path)) location.reload(); });
   const hadController = !!navigator.serviceWorker.controller;

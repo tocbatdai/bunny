@@ -10,7 +10,7 @@ Trang chủ là một cảnh thế giới vẽ tay. Chạm vào một ngôi nhà
 | 🎨 Vẽ Vui | Bé Vẽ Vui (tô màu) | Có |
 | 🧩 Ghép Hình | Bé Ghép Hình | Có |
 | 🦒 Vườn Thú | Bé Học Nhận Biết | Có |
-| 🎵 Âm Nhạc | Âm thanh thiên nhiên | Có |
+| 🖍️ Vẽ Tự Do | Vẽ bằng ngón tay hoặc chuột | Có |
 | 📚 Học Tập | Đếm số và chữ cái tiếng Việt | Có |
 
 ### Bé Ghép Hình
@@ -23,9 +23,10 @@ Trang chủ là một cảnh thế giới vẽ tay. Chạm vào một ngôi nhà
 - Chạm con vật thì nó nhảy lên và giọng đọc tên kèm tiếng kêu ("Con mèo. Meo meo!").
 - Nút 🎯 **Tìm con vật**: giọng hỏi "Con vịt đâu?". Lúc đầu 2 lựa chọn, đúng 3 lần thì 3 lựa chọn, đúng 8 lần thì 4. Chọn sai thì giọng nói tên con bé vừa chạm rồi hỏi lại. Nút 👂 nghe lại câu hỏi. Cứ đúng 5 lần thì có lời khen.
 
-### Âm thanh thiên nhiên (Âm Nhạc)
-- Chạm chó, mèo, bò, cừu, gà, vịt, ếch hoặc cú trên đồng cỏ để nghe tiếng kêu. Cảnh xếp lại khi xoay màn hình.
-- Nút 🔊 bật/tắt âm thanh. Phông nền và các clip tiếng kêu được lưu để chơi offline.
+### Vẽ Tự Do
+- Chạm để vẽ chấm, kéo ngón tay hoặc chuột để vẽ nét tròn, đậm. Có 8 màu và một cục tẩy.
+- Nút ↶ hoàn tác nét vừa vẽ. Sau khi mở tờ giấy mới, nút ↶ cũng có thể lấy lại tờ vừa xóa.
+- Tranh đang vẽ tự lưu trên thiết bị và giữ nguyên hình dáng khi xoay màn hình.
 
 ### Học tập
 - **Đếm số** từ 1 đến 10. Chọn số rồi chạm từng quả táo. Mỗi quả chỉ được tính một lần và hiện số thứ tự khi đã đếm. Nút **Đếm lại** bắt đầu lại với cùng số quả táo.
@@ -50,10 +51,11 @@ Trang chủ là một cảnh thế giới vẽ tay. Chạm vào một ngôi nhà
 |---|---|
 | `index.html`, `styles.css` | Giao diện |
 | `app.js` | Khung app: nút dùng chung, router, offline |
-| `src/router.js` | Router theo hash: `#/` (trang chủ thế giới), `#/ve` và `#/ve/<id>` (tô màu), `#/ghep-hinh` và `#/ghep-hinh/<id>` (ghép hình), `#/nhan-biet` và `#/nhan-biet/tim` (vườn thú), `#/am-nhac` (âm thanh thiên nhiên), `#/hoc-tap` và `#/hoc-tap/chu-cai` (học tập). Mỗi khu tải lần đầu khi bé vào |
+| `src/router.js` | Router theo hash: `#/` (trang chủ thế giới), `#/ve` và `#/ve/<id>` (tô màu), `#/ve-tu-do` (vẽ tự do), `#/ghep-hinh` và `#/ghep-hinh/<id>` (ghép hình), `#/nhan-biet` và `#/nhan-biet/tim` (vườn thú), `#/hoc-tap` và `#/hoc-tap/chu-cai` (học tập), `#/am-nhac` (đường dẫn cũ đến âm thanh thiên nhiên). Mỗi khu tải lần đầu khi bé vào |
 | `src/shared/` | Dùng chung cho mọi khu: âm thanh và nhạc, giọng đọc tiếng Việt, màn khen, lưu dữ liệu |
 | `src/zones/hub/` | Trang chủ: cảnh thế giới SVG (bố cục ngang và dọc) và danh sách ngôi nhà trong `world.js` |
 | `src/zones/ve/` | Khu tô màu (Bé Vẽ Vui) |
+| `src/zones/ve-tu-do/` | Giấy vẽ, cọ màu, tẩy và lưu nét vẽ trên thiết bị |
 | `src/zones/nhan-biet/` | Khu Vườn Thú. Hình con vật là SVG vẽ trong `animals.js` (thêm con mới: thêm một mục vào danh sách) |
 | `src/zones/am-nhac/` | Cảnh thiên nhiên và phát tiếng con vật |
 | `src/zones/hoc-tap/` | Học đếm số và tên chữ cái tiếng Việt |
@@ -77,7 +79,7 @@ python tools/dev_server.py
 Mở http://localhost:5173. Muốn thử trên điện thoại/tablet cùng Wi-Fi: chạy `python tools/dev_server.py 5173 lan` rồi mở `http://<IP máy tính>:5173` trên máy đó. Service worker không chạy trên localhost (để luôn thấy file mới); thêm `?sw=1` vào URL nếu muốn thử offline.
 
 ### Offline
-Lần đầu mở app (có mạng), service worker lưu toàn bộ code của mọi khu và ảnh nhỏ của tất cả tranh. Sau đó không có mạng vẫn mở được trang chủ, danh sách tranh, Vườn Thú (hình con vật nằm trong code). Tô màu và ghép hình cần nét vẽ + file vùng của tranh: tranh nào đã mở ít nhất một lần thì dùng offline được, tranh chưa mở thì hiện 😢 cạnh tên.
+Lần đầu mở app (có mạng), service worker lưu toàn bộ code của mọi khu và ảnh nhỏ của tất cả tranh. Sau đó không có mạng vẫn mở được trang chủ, danh sách tranh, Vẽ Tự Do và Vườn Thú. Tô màu và ghép hình cần nét vẽ + file vùng của tranh: tranh nào đã mở ít nhất một lần thì dùng offline được, tranh chưa mở thì hiện 😢 cạnh tên.
 
 ### Thêm khu mới
 1. Tạo `src/zones/<tên>/<tên>.js` export `show(rest)` và `leave()`, thêm phần HTML của khu vào `index.html` (để `hidden`).

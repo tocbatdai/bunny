@@ -3,7 +3,7 @@
 // - Pictures (assets/): cache-first; a picture is stored the first time it is opened.
 // Bump APP_VERSION when app code changes, ART_VERSION after re-running tools/build.html or changing
 // pictures, so installed devices fetch the new files (pictures are not re-downloaded for code changes).
-const APP_VERSION = "24", ART_VERSION = "5";
+const APP_VERSION = "25", ART_VERSION = "5";
 const SHELL = `bvv-shell-v${APP_VERSION}`, ART = `bvv-art-v${ART_VERSION}`;
 const VOICE_ASSETS = ["assets/voice/be.m4a", "assets/voice/hoc-tap.m4a"];
 const NATURE_ASSETS = ["meadow.jpg", "bo.mp3", "cho.mp3", "cu.mp3", "cuu.mp3", "ech.mp3", "ga.mp3", "meo.mp3", "vit.mp3"]
@@ -13,6 +13,7 @@ const SHELL_FILES = ["./", "index.html", "styles.css", "app.js", "src/router.js"
   "src/shared/dom.js", "src/shared/sound.js", "src/shared/voice.js", "src/shared/voice-clips.js", "src/shared/praise.js", "src/shared/picture.js",
   "src/shared/learning-clips.js", "src/zones/hoc-tap/hoc-tap.js",
   "src/zones/hub/hub.js", "src/zones/hub/world.js", "src/zones/ve/ve.js", "src/zones/ghep-hinh/ghep-hinh.js",
+  "src/zones/ve-tu-do/ve-tu-do.js",
   "src/zones/nhan-biet/nhan-biet.js", "src/zones/nhan-biet/animals.js",
   "src/zones/am-nhac/am-nhac.js", "data/drawings.js", "manifest.webmanifest",
   "assets/icons/icon-192.png", "assets/icons/icon-512.png", "assets/icons/apple-touch-icon.png", ...VOICE_ASSETS, ...NATURE_ASSETS];

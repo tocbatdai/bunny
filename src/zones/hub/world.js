@@ -8,7 +8,7 @@ export const HOUSES = [
   { id: "ve", label: "Vẽ Vui", say: "Bé Vẽ Vui", route: "ve" },
   { id: "ghep-hinh", label: "Ghép Hình", say: "Bé Ghép Hình", route: "ghep-hinh" },
   { id: "nhan-biet", label: "Vườn Thú", say: "Vườn thú", route: "nhan-biet" },
-  { id: "am-nhac", label: "Âm Nhạc", say: "Nhà âm nhạc", route: "am-nhac" },
+  { id: "ve-tu-do", label: "Vẽ Tự Do", say: "Vẽ tự do", route: "ve-tu-do" },
   { id: "hoc-tap", label: "Học Tập", say: "Học tập", route: "hoc-tap" },
 ];
 
@@ -16,7 +16,7 @@ export const HOUSES = [
 const LAYOUTS = {
   landscape: {
     w: 1600, h: 900, plaza: [800, 660],
-    houses: { ve: [380, 565, 1], "ghep-hinh": [800, 470, 0.9], "nhan-biet": [1220, 565, 1], "am-nhac": [600, 772, 0.78], "hoc-tap": [1000, 772, 0.78] },
+    houses: { ve: [380, 565, 1], "ghep-hinh": [800, 470, 0.9], "nhan-biet": [1220, 565, 1], "ve-tu-do": [600, 772, 0.78], "hoc-tap": [1000, 772, 0.78] },
     trees: [[585, 470, 1], [1015, 470, 1], [110, 560, 1.2], [1490, 560, 1.2], [1430, 830, 0.9], [210, 860, 0.8]],
     pines: [[640, 300, 0.75], [960, 300, 0.75], [520, 330, 0.7], [1080, 330, 0.7]],
     pond: [300, 790, 150, 46], sun: [1330, 165], rainbow: [800, 400, 330],
@@ -25,7 +25,7 @@ const LAYOUTS = {
   },
   portrait: {
     w: 900, h: 1600, plaza: [450, 840],
-    houses: { ve: [245, 650, 0.95], "ghep-hinh": [655, 650, 0.95], "nhan-biet": [245, 1060, 0.95], "am-nhac": [655, 1060, 0.95], "hoc-tap": [450, 1420, 0.95] },
+    houses: { ve: [245, 650, 0.95], "ghep-hinh": [655, 650, 0.95], "nhan-biet": [245, 1060, 0.95], "ve-tu-do": [655, 1060, 0.95], "hoc-tap": [450, 1420, 0.95] },
     trees: [[450, 600, 0.75], [110, 1300, 1], [800, 1300, 0.9], [80, 830, 0.8], [830, 830, 0.8]],
     pines: [[150, 410, 0.7], [750, 410, 0.7], [450, 400, 0.8]],
     pond: [450, 1545, 160, 40], sun: [740, 250], rainbow: [450, 520, 260],
@@ -79,14 +79,22 @@ const ART = {
     <rect x="80" y="236" width="140" height="16" fill="#ffe0b2" ${K}/><rect x="80" y="282" width="140" height="16" fill="#ffe0b2" ${K}/>
     ${[92, 122, 152, 182, 208].map((x) => `<path d="M${x} 318V230L${x + 8} 218L${x + 16} 230V318Z" fill="#fff3e0" ${K}/>`).join("")}`,
 
-  // Nhà âm nhạc: purple dome house with a music note and a green garden border.
-  "am-nhac": () => `
+  // Nhà vẽ tự do: purple roof with a sheet of paper and a crayon at the door.
+  "ve-tu-do": () => `
     <rect x="60" y="160" width="180" height="156" rx="10" fill="#efe6ff" ${K}/>
     <path d="M38 170Q150 30 262 170Z" fill="#ab82d6" ${K}/>
-    <path d="M140 132V86L172 78V96L150 101V132" fill="${INK}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><ellipse cx="132" cy="134" rx="13" ry="10" fill="${INK}"/>
+    <g transform="rotate(-8 150 127)">
+      <rect x="111" y="85" width="78" height="72" rx="10" fill="#fffaf7" ${K}/>
+      <path d="M126 115Q137 94 147 116T173 113" fill="none" stroke="#ef5350" stroke-width="7" stroke-linecap="round"/>
+      <path d="M126 136Q141 119 150 136T173 133" fill="none" stroke="#42a5f5" stroke-width="7" stroke-linecap="round"/>
+    </g>
     <rect x="60" y="278" width="180" height="38" rx="8" fill="#a9d979" ${K}/>
     <path d="M124 316V236Q150 210 176 236V316Z" fill="#ff9f43" ${K}/>
-    <circle cx="94" cy="214" r="17" fill="#bfe7ff" ${K}/><circle cx="206" cy="214" r="17" fill="#bfe7ff" ${K}/>`,
+    <circle cx="94" cy="214" r="17" fill="#bfe7ff" ${K}/><circle cx="206" cy="214" r="17" fill="#bfe7ff" ${K}/>
+    <g transform="rotate(15 208 278)">
+      <path d="M195 309V255L208 233L221 255V309Z" fill="#f48fb1" ${K}/>
+      <path d="M195 270H221V290H195Z" fill="#fffaf7" ${K}/>
+    </g>`,
 
   // Nhà học tập: a schoolhouse with a chalkboard over its door.
   "hoc-tap": () => `
