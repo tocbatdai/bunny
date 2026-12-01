@@ -83,6 +83,11 @@ button:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
 }
 .tab .tab-icon { font-size: 28px; }
 .tab[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: 0 4px 0 var(--accent-dark); }
+@media (max-width: 480px) {
+  #tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  #tabs .tab { flex-direction: column; justify-content: center; gap: 0; padding: 4px; font-size: 14px; }
+  #tabs .tab-icon { font-size: 23px; }
+}
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; max-width: 1200px; margin: 0 auto; }
 .card {

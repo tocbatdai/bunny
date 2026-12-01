@@ -33,7 +33,7 @@ Trang chủ là một cảnh thế giới vẽ tay. Chạm vào một ngôi nhà
 - Giọng đọc số và tên chữ có sẵn để học offline.
 
 ### Bé Vẽ Vui
-- Bộ 65 tranh cho bé 2–3 tuổi, mỗi tranh có 1–5 vùng tô, nét đậm và nền trắng. Tranh cũ và màu bé đã tô vẫn dùng được trong Bé Ghép Hình.
+- Bộ 83 tranh cho bé 2–3 tuổi, mỗi tranh có 1–5 vùng tô, nét đậm và nền trắng. Mục **Hoa quả** có 20 tranh. Tranh cũ và màu bé đã tô vẫn dùng được trong Bé Ghép Hình.
 - Chạm vào tranh là mở màn tô toàn màn hình. Nút 🏠 to ở góc trái để về trang chủ (nút Back của điện thoại cũng được).
 - 12 màu lớn, dễ chạm. Chạm một vùng là tô cả vùng, chạm lên nét vẽ thì tự chọn vùng gần nhất.
 - Nút ↶ quay lại bước trước. Nút ↺ phải **giữ** khoảng 1 giây mới xóa hết màu, bấm nhầm không sao.

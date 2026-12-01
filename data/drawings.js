@@ -5,7 +5,7 @@
 // stay available for saved puzzles and direct links to older pictures.
 export const colouringDrawings = [
   {"id":"easy-fish","name":"Cá nhỏ","category":"animals","src":"assets/coloring/easy/fish.svg"},
-  {"id":"easy-apple","name":"Quả táo","category":"nature","src":"assets/coloring/easy/apple.svg"},
+  {"id":"easy-apple","name":"Quả táo","category":"fruit","src":"assets/coloring/easy/apple.svg"},
   {"id":"easy-boat","name":"Thuyền buồm","category":"transport","src":"assets/coloring/easy/boat.svg"},
   {"id":"easy-bunny","name":"Thỏ con","category":"animals","src":"assets/coloring/easy/bunny.svg"},
   {"id":"easy-duck","name":"Vịt con","category":"animals","src":"assets/coloring/easy/duck.svg"},
@@ -27,7 +27,7 @@ export const colouringDrawings = [
   {"id":"easy-whale","name":"Cá voi","category":"animals","src":"assets/coloring/easy/whale.svg"},
   {"id":"easy-snail","name":"Ốc sên","category":"animals","src":"assets/coloring/easy/snail.svg"},
   {"id":"easy-monster","name":"Bạn một mắt","category":"characters","src":"assets/coloring/easy/monster.svg"},
-  {"id":"easy-strawberry","name":"Quả dâu tây","category":"nature","src":"assets/coloring/easy/strawberry.svg"},
+  {"id":"easy-strawberry","name":"Quả dâu tây","category":"fruit","src":"assets/coloring/easy/strawberry.svg"},
   {"id":"easy-bus","name":"Xe buýt","category":"transport","src":"assets/coloring/easy/bus.svg"},
   {"id":"easy-bear","name":"Gấu con","category":"animals","src":"assets/coloring/easy/bear.svg"},
   {"id":"easy-snowman","name":"Người tuyết","category":"characters","src":"assets/coloring/easy/snowman.svg"},
@@ -69,6 +69,24 @@ export const colouringDrawings = [
   {"id":"easy-kien","name":"Kiến","category":"animals","src":"assets/coloring/easy/kien.svg"},
   {"id":"easy-bach-tuoc","name":"Bạch tuộc","category":"animals","src":"assets/coloring/easy/bach-tuoc.svg"},
   {"id":"easy-cua","name":"Cua","category":"animals","src":"assets/coloring/easy/cua.svg"},
+  {"id":"easy-chuoi","name":"Quả chuối","category":"fruit","src":"assets/coloring/easy/chuoi.svg"},
+  {"id":"easy-xoai","name":"Quả xoài","category":"fruit","src":"assets/coloring/easy/xoai.svg"},
+  {"id":"easy-cam","name":"Quả cam","category":"fruit","src":"assets/coloring/easy/cam.svg"},
+  {"id":"easy-quyt","name":"Quả quýt","category":"fruit","src":"assets/coloring/easy/quyt.svg"},
+  {"id":"easy-buoi","name":"Quả bưởi","category":"fruit","src":"assets/coloring/easy/buoi.svg"},
+  {"id":"easy-dua-hau","name":"Quả dưa hấu","category":"fruit","src":"assets/coloring/easy/dua-hau.svg"},
+  {"id":"easy-dua","name":"Quả dứa (thơm)","category":"fruit","src":"assets/coloring/easy/dua.svg"},
+  {"id":"easy-du-du","name":"Quả đu đủ","category":"fruit","src":"assets/coloring/easy/du-du.svg"},
+  {"id":"easy-oi","name":"Quả ổi","category":"fruit","src":"assets/coloring/easy/oi.svg"},
+  {"id":"easy-thanh-long","name":"Quả thanh long","category":"fruit","src":"assets/coloring/easy/thanh-long.svg"},
+  {"id":"easy-chom-chom","name":"Quả chôm chôm","category":"fruit","src":"assets/coloring/easy/chom-chom.svg"},
+  {"id":"easy-vai","name":"Quả vải","category":"fruit","src":"assets/coloring/easy/vai.svg"},
+  {"id":"easy-nhan","name":"Quả nhãn","category":"fruit","src":"assets/coloring/easy/nhan.svg"},
+  {"id":"easy-mit","name":"Quả mít","category":"fruit","src":"assets/coloring/easy/mit.svg"},
+  {"id":"easy-dua-tuoi","name":"Quả dừa","category":"fruit","src":"assets/coloring/easy/dua-tuoi.svg"},
+  {"id":"easy-sau-rieng","name":"Quả sầu riêng","category":"fruit","src":"assets/coloring/easy/sau-rieng.svg"},
+  {"id":"easy-trai-bo","name":"Quả bơ","category":"fruit","src":"assets/coloring/easy/trai-bo.svg"},
+  {"id":"easy-mang-cut","name":"Quả măng cụt","category":"fruit","src":"assets/coloring/easy/mang-cut.svg"},
 ];
 
 export const drawings = [
@@ -185,6 +203,7 @@ export const drawings = [
 export const categories = [
   { id: "all", name: "Tất cả", icon: "✨" },
   { id: "animals", name: "Động vật", icon: "🐻" },
+  { id: "fruit", name: "Hoa quả", icon: "🍌" },
   { id: "nature", name: "Thiên nhiên", icon: "🌻" },
   { id: "characters", name: "Nhân vật", icon: "🧸" },
   { id: "transport", name: "Giao thông", icon: "🚗" }
