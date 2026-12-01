@@ -6,7 +6,7 @@ import { learningClips } from "./learning-clips.js";
 const VIETNAMESE_LOCALE = "vi-VN";
 const recordings = [
   { url: "assets/voice/be.m4a", clips: speechClips },
-  { url: "assets/voice/hoc-tap.m4a", clips: learningClips },
+  { url: "assets/voice/dem-so.wav", clips: learningClips },
 ];
 const clipBuffers = new Map();
 let viVoice = null, speaking = null;
@@ -46,12 +46,15 @@ async function playClip(url, [offset, duration], request) {
     const source = context.createBufferSource();
     source.buffer = buffer;
     source.connect(context.destination);
-    source.onended = () => {
-      source.disconnect();
-      if (clipSource === source) clipSource = null;
-    };
-    source.start(0, offset, duration);
-    clipSource = source;
+    await new Promise((resolve) => {
+      source.onended = () => {
+        source.disconnect();
+        if (clipSource === source) clipSource = null;
+        resolve();
+      };
+      source.start(0, offset, duration);
+      clipSource = source;
+    });
   } catch {}
 }
 
@@ -60,10 +63,7 @@ export function sayVietnamese(text) {
   stopSpeaking();
   for (const { url, clips } of recordings) {
     const clip = clips.get(text);
-    if (clip) {
-      playClip(url, clip, speechRequest);
-      return;
-    }
+    if (clip) return playClip(url, clip, speechRequest);
   }
 
   const voice = viVoice || findVietnameseVoice();

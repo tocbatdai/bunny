@@ -30,8 +30,8 @@ startRouter("");
 if ("serviceWorker" in navigator && (location.hostname !== "localhost" || location.search.includes("sw=1"))) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
   // A new version took over: reload to use it, but never in the middle of a game
-  // (beyond a zone's picker, or in free drawing): wait until the child is back there.
-  const resting = (path) => path.length <= 1 && path[0] !== "ve-tu-do";
+  // Wait at a picker or the home screen so a reload doesn't interrupt an activity.
+  const resting = (path) => path.length <= 1 && !["ve-tu-do", "hoc-tap"].includes(path[0]);
   let reloadPending = false;
   onRoute((path) => { if (reloadPending && resting(path)) location.reload(); });
   const hadController = !!navigator.serviceWorker.controller;

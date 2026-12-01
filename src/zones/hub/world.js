@@ -102,7 +102,7 @@ const ART = {
     <path d="M31 166L150 66L269 166Z" fill="#4fb891" ${K}/>
     <path d="M150 65V34L200 40L150 53" fill="#ff9f43" ${K}/>
     <rect x="91" y="130" width="118" height="67" rx="12" fill="#315a4e" ${K}/>
-    <text x="150" y="177" fill="#fff7d2" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-size="40" font-weight="900" aria-hidden="true">A 1</text>
+    <text x="150" y="176" fill="#fff7d2" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-size="33" font-weight="900" aria-hidden="true">1 2 3</text>
     <path d="M122 316V246Q150 221 178 246V316Z" fill="#ff9f43" ${K}/>
     <circle cx="164" cy="280" r="5" fill="${INK}"/>
     <rect x="65" y="222" width="44" height="48" rx="8" fill="#bfe7ff" ${K}/><path d="M87 222V270M65 246H109" fill="none" ${K}/>

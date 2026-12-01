@@ -11,7 +11,7 @@ Trang chủ là một cảnh thế giới vẽ tay. Chạm vào một ngôi nhà
 | 🧩 Ghép Hình | Bé Ghép Hình | Có |
 | 🦒 Vườn Thú | Bé Học Nhận Biết | Có |
 | 🖍️ Vẽ Tự Do | Vẽ bằng ngón tay hoặc chuột | Có |
-| 📚 Học Tập | Đếm số và chữ cái tiếng Việt | Có |
+| 📚 Học Tập | Đếm từ 1 đến 10 | Có |
 
 ### Bé Ghép Hình
 - Chọn số mảnh (2, 3, 4 hoặc 6) rồi chọn tranh. Tranh là các tranh tô màu, đã có màu: chỗ nào bé đã tô thì giữ màu của bé (tranh bé đã tô có dấu 🎨 và đứng đầu danh sách), còn lại app tự tô.
@@ -29,9 +29,8 @@ Trang chủ là một cảnh thế giới vẽ tay. Chạm vào một ngôi nhà
 - Tranh đang vẽ tự lưu trên thiết bị và giữ nguyên hình dáng khi xoay màn hình.
 
 ### Học tập
-- **Đếm số** từ 1 đến 10. Chọn số rồi chạm từng quả táo. Mỗi quả chỉ được tính một lần và hiện số thứ tự khi đã đếm. Nút **Đếm lại** bắt đầu lại với cùng số quả táo.
-- **Chữ cái** gồm 29 chữ cái tiếng Việt. Chạm vào một chữ để xem dạng in hoa, in thường và nghe tên chữ theo bảng trong [Văn bản hợp nhất 02/VBHN-BGDĐT](https://thuvienphapluat.vn/van-ban/Giao-duc/Van-ban-hop-nhat-02-VBHN-BGDDT-2024-Thong-tu-Danh-muc-thiet-bi-day-hoc-toi-thieu-cap-Tieu-hoc-608933.aspx).
-- Giọng đọc số và tên chữ có sẵn để học offline.
+- Chọn một số từ 1 đến 10 rồi chạm từng quả táo để đếm. Mỗi quả chỉ được tính một lần. Nút **Đếm lại** bắt đầu lại với cùng số quả táo.
+- Chạm vào số lớn để nghe lại. Giọng đọc tiếng Việt chậm và có khoảng nghỉ giữa các số, kể cả khi bé chạm nhiều quả liên tiếp. Bài đếm dùng được khi không có mạng.
 
 ### Bé Vẽ Vui
 - Bộ 83 tranh cho bé 2–3 tuổi, mỗi tranh có 1–5 vùng tô, nét đậm và nền trắng. Mục **Hoa quả** có 20 tranh. Tranh cũ và màu bé đã tô vẫn dùng được trong Bé Ghép Hình.
@@ -51,14 +50,14 @@ Trang chủ là một cảnh thế giới vẽ tay. Chạm vào một ngôi nhà
 |---|---|
 | `index.html`, `styles.css` | Giao diện |
 | `app.js` | Khung app: nút dùng chung, router, offline |
-| `src/router.js` | Router theo hash: `#/` (trang chủ thế giới), `#/ve` và `#/ve/<id>` (tô màu), `#/ve-tu-do` (vẽ tự do), `#/ghep-hinh` và `#/ghep-hinh/<id>` (ghép hình), `#/nhan-biet` và `#/nhan-biet/tim` (vườn thú), `#/hoc-tap` và `#/hoc-tap/chu-cai` (học tập), `#/am-nhac` (đường dẫn cũ đến âm thanh thiên nhiên). Mỗi khu tải lần đầu khi bé vào |
+| `src/router.js` | Router theo hash: `#/` (trang chủ thế giới), `#/ve` và `#/ve/<id>` (tô màu), `#/ve-tu-do` (vẽ tự do), `#/ghep-hinh` và `#/ghep-hinh/<id>` (ghép hình), `#/nhan-biet` và `#/nhan-biet/tim` (vườn thú), `#/hoc-tap` (đếm số), `#/am-nhac` (đường dẫn cũ đến âm thanh thiên nhiên). Mỗi khu tải lần đầu khi bé vào |
 | `src/shared/` | Dùng chung cho mọi khu: âm thanh và nhạc, giọng đọc tiếng Việt, màn khen, lưu dữ liệu |
 | `src/zones/hub/` | Trang chủ: cảnh thế giới SVG (bố cục ngang và dọc) và danh sách ngôi nhà trong `world.js` |
 | `src/zones/ve/` | Khu tô màu (Bé Vẽ Vui) |
 | `src/zones/ve-tu-do/` | Giấy vẽ, cọ màu, tẩy và lưu nét vẽ trên thiết bị |
 | `src/zones/nhan-biet/` | Khu Vườn Thú. Hình con vật là SVG vẽ trong `animals.js` (thêm con mới: thêm một mục vào danh sách) |
 | `src/zones/am-nhac/` | Cảnh thiên nhiên và phát tiếng con vật |
-| `src/zones/hoc-tap/` | Học đếm số và tên chữ cái tiếng Việt |
+| `src/zones/hoc-tap/` | Học đếm từ 1 đến 10 |
 | `src/zones/ghep-hinh/` | Khu ghép hình. Tranh màu được vẽ ngay trên máy từ nét vẽ và file vùng tô (`src/shared/picture.js`) |
 | `src/pages.js` | Định dạng file vùng tô (dùng chung cho app và công cụ build) |
 | `data/drawings.js` | Danh sách tranh và danh mục |
@@ -101,7 +100,7 @@ Import repository vào Vercel (hoặc GitHub Pages). Không cần build command,
 Tranh SVG trong `assets/coloring` là minh họa vector đơn giản tạo riêng cho dự án; nhóm "Nhân vật" là mascot nguyên bản. Cảnh thế giới ở trang chủ (`world.js`) và 48 con vật ở Vườn Thú (`animals.js`) cũng là hình vẽ nguyên bản cho dự án. Nếu muốn đưa nhân vật có bản quyền vào bản phát hành công khai, cần có quyền sử dụng artwork phù hợp.
 
 ## Nguồn giọng đọc
-Các clip trong `assets/voice/be.m4a` và `assets/voice/hoc-tap.m4a` được tạo bằng [Piper VAIS 1000](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/vi/vi_VN/vais1000/medium/MODEL_CARD), huấn luyện trên bộ dữ liệu VAIS 1000 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Vị trí từng đoạn được khai báo ở `src/shared/voice-clips.js` và `src/shared/learning-clips.js`.
+Các clip trong `assets/voice/be.m4a` và `assets/voice/dem-so.wav` được tạo từ giọng [Piper VAIS 1000](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/vi/vi_VN/vais1000/medium/MODEL_CARD), huấn luyện trên bộ dữ liệu VAIS 1000 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Bản đếm số đã được kéo chậm. Vị trí từng đoạn được khai báo ở `src/shared/voice-clips.js` và `src/shared/learning-clips.js`.
 
 ## Nguồn tiếng con vật
 

@@ -1,59 +1,65 @@
 import { $ } from "../../shared/dom.js";
 import { back, navigate } from "../../router.js";
-import { bindSoundButton, unlockAudio } from "../../shared/sound.js";
+import { bindSoundButton, onSoundOff, soundOn, unlockAudio } from "../../shared/sound.js";
 import { sayVietnamese, stopSpeaking } from "../../shared/voice.js";
 
 const numbers = ["một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười"];
-const letters = [
-  ["a", "a"], ["ă", "á"], ["â", "ớ"], ["b", "bê"], ["c", "xê"], ["d", "dê"], ["đ", "đê"],
-  ["e", "e"], ["ê", "ê"], ["g", "giê"], ["h", "hát"], ["i", "i"], ["k", "ca"], ["l", "e-lờ"],
-  ["m", "em-mờ"], ["n", "en-nờ"], ["o", "o"], ["ô", "ô"], ["ơ", "ơ"], ["p", "pê"], ["q", "quy"],
-  ["r", "e-rờ"], ["s", "ét-sì"], ["t", "tê"], ["u", "u"], ["ư", "ư"], ["v", "vê"], ["x", "ích-xì"], ["y", "i dài"],
-];
+const COUNT_GAP_MS = 360;
+const screen = $("#learning");
+const apples = $("#learn-apples");
+const numberKeys = $("#learn-number-keys");
+const listen = $("#learn-listen-number");
+const progress = $("#learn-progress");
+const recount = $("#learn-recount");
+let quantity = 1, counted = 0;
 
-const screen = $("#learning"), modes = $("#learn-modes"), apples = $("#learn-apples");
-const numberKeys = $("#learn-number-keys"), letterKeys = $("#learn-letter-keys");
-const numberPanel = $("#learn-numbers"), letterPanel = $("#learn-letters");
-const progress = $("#learn-progress"), recount = $("#learn-recount");
-let quantity = 1, counted = 0, letterIndex = 0;
+const queue = [];
+let playing = false, speechTimer = 0, speechRun = 0;
 
 numberKeys.innerHTML = numbers.map((_, index) => {
   const digit = index + 1;
-  return `<button type="button" class="learn-key" data-key="${digit}" aria-label="Số ${digit}">${digit}</button>`;
+  return `<button type="button" class="learn-key" data-key="${digit}" data-tone="${index % 5}" aria-label="Số ${digit}">${digit}</button>`;
 }).join("");
-letterKeys.innerHTML = letters.map(([letter, name], index) => `
-  <button type="button" class="learn-key" data-key="${index}" aria-label="Chữ ${letter.toLocaleUpperCase("vi")}, ${name}">
-    <strong>${letter.toLocaleUpperCase("vi")}</strong><span>${letter}</span>
-  </button>`).join("");
 
 export function show([mode]) {
-  if (!screen.hidden) stopSpeaking();
-  const showLetters = mode === "chu-cai";
+  if (mode) { navigate("hoc-tap", { replace: true }); return; }
   screen.hidden = false;
-  numberPanel.hidden = showLetters;
-  letterPanel.hidden = !showLetters;
-  for (const tab of modes.children) tab.setAttribute("aria-pressed", String(tab.dataset.mode === (showLetters ? "chu-cai" : "dem-so")));
 }
 
 export function leave() {
-  stopSpeaking();
+  stopCounting();
   screen.hidden = true;
 }
 
 $("#learn-home").addEventListener("click", () => back(""));
 bindSoundButton($("#learn-sound"));
-modes.addEventListener("click", (event) => {
-  const mode = event.target.closest("[data-mode]")?.dataset.mode;
-  if (mode) navigate(mode === "chu-cai" ? "hoc-tap/chu-cai" : "hoc-tap", { replace: true });
-});
 
-function speak(text) {
-  unlockAudio();
-  sayVietnamese(text);
+function clearSpeechQueue() {
+  speechRun++;
+  clearTimeout(speechTimer);
+  queue.length = 0;
+  playing = false;
+}
+onSoundOff(clearSpeechQueue);
+
+function stopCounting() {
+  clearSpeechQueue();
+  stopSpeaking();
 }
 
-function selectKey(group, selected) {
-  for (const button of group.children) button.setAttribute("aria-pressed", String(Number(button.dataset.key) === selected));
+async function speakNext(run) {
+  if (!queue.length) { playing = false; return; }
+  playing = true;
+  await sayVietnamese(numbers[queue.shift() - 1]);
+  if (run === speechRun) speechTimer = setTimeout(() => speakNext(run), COUNT_GAP_MS);
+}
+
+// A quick series of taps still reads every number in order with room to repeat it.
+function queueNumber(number) {
+  if (!soundOn()) return;
+  unlockAudio();
+  queue.push(number);
+  if (!playing) speakNext(speechRun);
 }
 
 function updateProgress() {
@@ -73,7 +79,9 @@ function resetApples() {
 
 function renderNumber() {
   $("#learn-number").textContent = quantity;
-  selectKey(numberKeys, quantity);
+  listen.setAttribute("aria-label", `Nghe số ${quantity}`);
+  listen.dataset.tone = (quantity - 1) % 5;
+  for (const button of numberKeys.children) button.setAttribute("aria-pressed", String(Number(button.dataset.key) === quantity));
   resetApples();
 }
 
@@ -85,11 +93,15 @@ numberKeys.addEventListener("click", (event) => {
     quantity = next;
     renderNumber();
   }
-  speak(numbers[quantity - 1]);
+  stopCounting();
+  queueNumber(quantity);
 });
-$("#learn-listen-number").addEventListener("click", () => speak(numbers[quantity - 1]));
+listen.addEventListener("click", () => {
+  stopCounting();
+  queueNumber(quantity);
+});
 recount.addEventListener("click", () => {
-  stopSpeaking();
+  stopCounting();
   resetApples();
   apples.firstElementChild.focus({ preventScroll: true });
 });
@@ -101,25 +113,7 @@ apples.addEventListener("click", (event) => {
   apple.setAttribute("aria-label", `Quả táo đã đếm: ${counted}`);
   apple.querySelector(".learn-order").textContent = counted;
   updateProgress();
-  speak(numbers[counted - 1]);
+  queueNumber(counted);
 });
-
-function renderLetter() {
-  const [letter, name] = letters[letterIndex];
-  $("#learn-uppercase").textContent = letter.toLocaleUpperCase("vi");
-  $("#learn-lowercase").textContent = letter;
-  $("#learn-letter-name").textContent = `Tên chữ: ${name}`;
-  selectKey(letterKeys, letterIndex);
-}
-
-letterKeys.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-key]");
-  if (!button) return;
-  letterIndex = Number(button.dataset.key);
-  renderLetter();
-  speak(letters[letterIndex][1]);
-});
-$("#learn-listen-letter").addEventListener("click", () => speak(letters[letterIndex][1]));
 
 renderNumber();
-renderLetter();
