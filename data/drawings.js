@@ -2,7 +2,7 @@
 // assets/pages/<id>.png (line art), assets/pages/<id>.bin (pre-computed colouring areas)
 // and assets/thumbs/<id>.webp (gallery thumbnail).
 // The colouring gallery starts with the large, simple pictures. Original IDs and art
-// stay available for saved puzzles and direct links to older pictures.
+// remain in the puzzle catalogue and support direct links to older pictures.
 export const colouringDrawings = [
   {"id":"easy-fish","name":"Cá nhỏ","category":"animals","src":"assets/coloring/easy/fish.svg"},
   {"id":"easy-apple","name":"Quả táo","category":"fruit","src":"assets/coloring/easy/apple.svg"},

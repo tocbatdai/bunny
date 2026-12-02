@@ -2,11 +2,10 @@
 
 export const $ = (s) => document.querySelector(s);
 
-// Saved settings and progress. The "bvv:" prefix is kept from Bé Vẽ Vui so nothing saved is lost.
+// App preferences use the "bvv:" prefix from Bé Vẽ Vui.
 export const store = {
   get(k, fallback) { try { const v = localStorage.getItem("bvv:" + k); return v === null ? fallback : JSON.parse(v); } catch { return fallback; } },
   set(k, v) { try { localStorage.setItem("bvv:" + k, JSON.stringify(v)); } catch {} },
-  del(k) { try { localStorage.removeItem("bvv:" + k); } catch {} },
 };
 
 export function loadImage(src) {

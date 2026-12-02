@@ -1,8 +1,7 @@
 import { COLORS } from "../../pages.js";
-import { $, store } from "../../shared/dom.js";
+import { $ } from "../../shared/dom.js";
 import { back } from "../../router.js";
 
-const SAVE_KEY = "free-drawing";
 const INKS = [0, 1, 2, 3, 5, 6, 7, 11];
 const ERASER = 10;
 const BRUSH_WIDTH = 18;
@@ -15,16 +14,10 @@ const palette = $("#free-palette");
 const undoButton = $("#free-undo");
 const newButton = $("#free-new");
 
-let paper = store.get(SAVE_KEY, null);
-if (!(paper?.width > 0 && paper.height > 0 && Array.isArray(paper.strokes) && paper.strokes.length)) paper = null;
+let paper = null;
 let clearedPaper = null;
 let active = null;
 let color = 5;
-
-function savePaper() {
-  if (paper) store.set(SAVE_KEY, paper);
-  else store.del(SAVE_KEY);
-}
 
 function updateButtons() {
   undoButton.disabled = !paper && !clearedPaper;
@@ -113,7 +106,6 @@ function finishStroke() {
   const id = active.id;
   active = null;
   if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
-  savePaper();
 }
 
 canvas.addEventListener("pointerup", (event) => {
@@ -126,7 +118,6 @@ for (const type of ["pointercancel", "lostpointercapture"]) {
     if (event.pointerId === active?.id) finishStroke();
   });
 }
-window.addEventListener("pagehide", finishStroke);
 
 palette.insertAdjacentHTML("afterbegin", INKS.map((ink) => {
   const [hex, name] = COLORS[ink];
@@ -151,7 +142,6 @@ undoButton.addEventListener("click", () => {
     paper = clearedPaper;
     clearedPaper = null;
   }
-  savePaper();
   layout();
 });
 
@@ -159,7 +149,6 @@ newButton.addEventListener("click", () => {
   finishStroke();
   clearedPaper = paper;
   paper = null;
-  savePaper();
   layout();
 });
 
@@ -187,6 +176,8 @@ export function show() {
 
 export function leave() {
   finishStroke();
+  paper = null;
+  clearedPaper = null;
   screen.hidden = true;
   document.body.style.overflow = "";
 }

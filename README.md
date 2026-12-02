@@ -14,7 +14,7 @@ Trang chủ là một cảnh thế giới vẽ tay. Chạm vào một ngôi nhà
 | 📚 Học Tập | Đếm từ 1 đến 10 | Có |
 
 ### Bé Ghép Hình
-- Chọn số mảnh (2, 3, 4 hoặc 6) rồi chọn tranh. Tranh là các tranh tô màu, đã có màu: chỗ nào bé đã tô thì giữ màu của bé (tranh bé đã tô có dấu 🎨 và đứng đầu danh sách), còn lại app tự tô.
+- Chọn số mảnh (2, 3, 4 hoặc 6) rồi chọn tranh. App tự tô màu các tranh trước khi chia mảnh.
 - Mảnh ghép nằm nhỏ bên cạnh (hoặc bên dưới) bảng. Kéo một mảnh thì nó to lên; thả gần đúng chỗ thì tự hút vào. Thả sai chỗ thì mảnh quay về, không bị tính sai.
 - Ghép xong cả tranh thì có lời khen; nút 🔁 ghép lại tranh đó, ➡️ sang tranh kế.
 
@@ -26,18 +26,18 @@ Trang chủ là một cảnh thế giới vẽ tay. Chạm vào một ngôi nhà
 ### Vẽ Tự Do
 - Chạm để vẽ chấm, kéo ngón tay hoặc chuột để vẽ nét tròn, đậm. Có 8 màu và một cục tẩy.
 - Nút ↶ hoàn tác nét vừa vẽ. Sau khi mở tờ giấy mới, nút ↶ cũng có thể lấy lại tờ vừa xóa.
-- Tranh đang vẽ tự lưu trên thiết bị và giữ nguyên hình dáng khi xoay màn hình.
+- Tranh đang vẽ giữ nguyên hình dáng khi xoay màn hình. Mỗi lần vào lại khu Vẽ Tự Do, bé bắt đầu với tờ giấy trắng.
 
 ### Học tập
 - Chọn một số từ 1 đến 10 rồi chạm từng quả táo để đếm. Mỗi quả chỉ được tính một lần. Nút **Đếm lại** bắt đầu lại với cùng số quả táo.
 - Chạm vào số lớn để nghe lại. Giọng đọc tiếng Việt chậm và có khoảng nghỉ giữa các số, kể cả khi bé chạm nhiều quả liên tiếp. Bài đếm dùng được khi không có mạng.
 
 ### Bé Vẽ Vui
-- Bộ 83 tranh cho bé 2–3 tuổi, mỗi tranh có 1–5 vùng tô, nét đậm và nền trắng. Mục **Hoa quả** có 20 tranh. Tranh cũ và màu bé đã tô vẫn dùng được trong Bé Ghép Hình.
+- Bộ 83 tranh cho bé 2–3 tuổi, mỗi tranh có 1–5 vùng tô, nét đậm và nền trắng. Mục **Hoa quả** có 20 tranh.
 - Chạm vào tranh là mở màn tô toàn màn hình. Nút 🏠 to ở góc trái để về trang chủ (nút Back của điện thoại cũng được).
 - 12 màu lớn, dễ chạm. Chạm một vùng là tô cả vùng, chạm lên nét vẽ thì tự chọn vùng gần nhất.
 - Nút ↶ quay lại bước trước. Nút ↺ phải **giữ** khoảng 1 giây mới xóa hết màu, bấm nhầm không sao.
-- Màu bé tô được lưu lại, mở lại tranh vẫn còn.
+- Mỗi lần mở tranh, bé bắt đầu với bản nét gốc chưa tô.
 - Tô hết các vùng của hình thì có lời khen, pháo giấy và giọng đọc. Nền được tô tùy ý. Các câu có chữ “bé” dùng clip tạo sẵn. Các câu còn lại dùng giọng tiếng Việt của máy nếu có. Nút 🔊 bật/tắt toàn bộ âm thanh.
 - Chỉ nhận một ngón tay mỗi lần, nên lòng bàn tay chạm vào màn hình không làm tô lung tung.
 
@@ -51,10 +51,10 @@ Trang chủ là một cảnh thế giới vẽ tay. Chạm vào một ngôi nhà
 | `index.html`, `styles.css` | Giao diện |
 | `app.js` | Khung app: nút dùng chung, router, offline |
 | `src/router.js` | Router theo hash: `#/` (trang chủ thế giới), `#/ve` và `#/ve/<id>` (tô màu), `#/ve-tu-do` (vẽ tự do), `#/ghep-hinh` và `#/ghep-hinh/<id>` (ghép hình), `#/nhan-biet` và `#/nhan-biet/tim` (vườn thú), `#/hoc-tap` (đếm số), `#/am-nhac` (đường dẫn cũ đến âm thanh thiên nhiên). Mỗi khu tải lần đầu khi bé vào |
-| `src/shared/` | Dùng chung cho mọi khu: âm thanh và nhạc, giọng đọc tiếng Việt, màn khen, lưu dữ liệu |
+| `src/shared/` | Dùng chung cho mọi khu: âm thanh và nhạc, giọng đọc tiếng Việt, màn khen, lưu tùy chọn |
 | `src/zones/hub/` | Trang chủ: cảnh thế giới SVG (bố cục ngang và dọc) và danh sách ngôi nhà trong `world.js` |
 | `src/zones/ve/` | Khu tô màu (Bé Vẽ Vui) |
-| `src/zones/ve-tu-do/` | Giấy vẽ, cọ màu, tẩy và lưu nét vẽ trên thiết bị |
+| `src/zones/ve-tu-do/` | Giấy vẽ, cọ màu, tẩy và hoàn tác |
 | `src/zones/nhan-biet/` | Khu Vườn Thú. Hình con vật là SVG vẽ trong `animals.js` (thêm con mới: thêm một mục vào danh sách) |
 | `src/zones/am-nhac/` | Cảnh thiên nhiên và phát tiếng con vật |
 | `src/zones/hoc-tap/` | Học đếm từ 1 đến 10 |

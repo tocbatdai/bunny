@@ -1,7 +1,7 @@
 // Ngôi nhà ghép hình – Bé Ghép Hình.
 //   #/ghep-hinh        pick a picture (and how many pieces)
 //   #/ghep-hinh/<id>   the puzzle
-// Pictures are the colouring pages, coloured (with the child's own colours where there are some).
+// Puzzles use automatically coloured versions of the pictures in the colouring catalogue.
 // Pieces start small in a tray beside or under the board; dragging one makes it full size, and
 // dropping it near its place snaps it in. A wrong drop just sends it back: no score, no losing.
 import { drawings } from "../../../data/drawings.js";
@@ -38,7 +38,7 @@ const area = $("#puzzle-area"), board = $("#puzzle-board");
 /* ------------------------------------------------------------- zone API */
 export function show([id]) {
   $("#puzzle-home").hidden = false;
-  if (id) openPuzzle(id); else { closePuzzle(); renderGrid(); }   // the child may have coloured more pictures meanwhile
+  if (id) openPuzzle(id); else closePuzzle();
 }
 export function leave() {
   closePuzzle();
@@ -51,11 +51,8 @@ function renderLevels() {
     `<button class="tab" type="button" data-n="${l.n}" aria-pressed="${l.n === state.level}"><span class="tab-icon" aria-hidden="true">🧩</span>${l.n} mảnh</button>`).join("");
 }
 function renderGrid() {
-  // Pictures the child has coloured come first, marked with a palette.
-  const mine = (d) => store.get("page:" + d.id, null) !== null;
-  const list = [...drawings.filter(mine), ...drawings.filter((d) => !mine(d))];
-  $("#puzzle-grid").innerHTML = list.map((d) =>
-    `<button class="card" type="button" data-id="${d.id}">${mine(d) ? `<span class="card-badge" aria-label="Tranh bé đã tô">🎨</span>` : ""}<img src="${pagePaths(d).thumb}" alt="" width="320" height="320" loading="lazy" decoding="async"><span>${d.name}</span></button>`).join("");
+  $("#puzzle-grid").innerHTML = drawings.map((d) =>
+    `<button class="card" type="button" data-id="${d.id}"><img src="${pagePaths(d).thumb}" alt="" width="320" height="320" loading="lazy" decoding="async"><span>${d.name}</span></button>`).join("");
 }
 $("#puzzle-levels").addEventListener("click", (e) => {
   const b = e.target.closest("[data-n]"); if (!b) return;
@@ -256,3 +253,4 @@ function finish() {
 }
 /* ------------------------------------------------------------------ start */
 renderLevels();
+renderGrid();

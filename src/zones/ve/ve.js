@@ -75,7 +75,7 @@ async function openPicture(id) {
   const d = drawings.find((x) => x.id === id);
   if (!d) { navigate("ve", { replace: true }); return; }
   const token = ++state.loadToken;
-  hidePraise(); cancelHold();
+  hidePraise(); cancelHold(); fingers.clear();
   state.drawing = d; state.page = null;
   $("#paint").hidden = false; document.body.style.overflow = "hidden";
   $("#paint-title").textContent = d.name;
@@ -98,12 +98,6 @@ async function openPicture(id) {
       w, h, labels: areas.labels, ...index, base, shade, out: new ImageData(new Uint8ClampedArray(b), w, h),
       required: requiredAreas(areas, index), fills: new Map(), undo: [], praised: false,
     };
-    const saved = store.get("page:" + d.id, null);
-    if (saved) {
-      for (const [areaId, colorIndex] of Object.entries(saved)) if (COLORS[colorIndex]) paintArea(+areaId, colorIndex, false);
-      state.page.praised = isFinished();
-    }
-    g2d.putImageData(state.page.out, 0, 0);
     canvas.hidden = false; $("#placeholder").hidden = true;
   } catch (err) {
     console.error(err);
@@ -112,7 +106,7 @@ async function openPicture(id) {
 }
 
 function closePicture() {
-  state.loadToken++; state.page = null; state.drawing = null;
+  state.loadToken++; state.page = null; state.drawing = null; fingers.clear();
   $("#paint").hidden = true; hidePraise(); document.body.style.overflow = "";
   stopMusic(); cancelHold();
 }
@@ -120,7 +114,7 @@ $("#home-btn").addEventListener("click", () => back("ve"));
 $("#gallery-home").addEventListener("click", () => back(""));
 
 /* ---------------------------------------------------------------- paint */
-function paintArea(id, colorIndex, draw = true) {
+function paintArea(id, colorIndex) {
   const p = state.page, { pixels, offsets, box, shade } = p, o = p.out.data, base = p.base.data;
   if (colorIndex === null) {
     p.fills.delete(id);
@@ -130,7 +124,8 @@ function paintArea(id, colorIndex, draw = true) {
     const hex = COLORS[colorIndex][0], r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), bl = parseInt(hex.slice(5, 7), 16);
     for (let n = offsets[id]; n < offsets[id + 1]; n++) { const i = pixels[n], k = i * 4, s = shade[i]; o[k] = r * s; o[k + 1] = g * s; o[k + 2] = bl * s; }
   }
-  if (draw) { const k = id * 4; g2d.putImageData(p.out, 0, 0, box[k], box[k + 1], box[k + 2] - box[k] + 1, box[k + 3] - box[k + 1] + 1); }
+  const k = id * 4;
+  g2d.putImageData(p.out, 0, 0, box[k], box[k + 1], box[k + 2] - box[k] + 1, box[k + 3] - box[k + 1] + 1);
 }
 
 function areaAt(x, y, radius) {
@@ -156,11 +151,6 @@ function areaAt(x, y, radius) {
   return best || fallback;
 }
 
-function savePage() {
-  const key = "page:" + state.drawing.id, { fills } = state.page;
-  if (fills.size) store.set(key, Object.fromEntries(fills)); else store.del(key);
-}
-
 // One finger at a time: a palm or a second finger on the picture is ignored.
 const fingers = new Set();
 canvas.addEventListener("pointerdown", (e) => {
@@ -175,7 +165,7 @@ canvas.addEventListener("pointerdown", (e) => {
   const prev = p.fills.has(id) ? p.fills.get(id) : null;
   if (prev === state.color) { tone(330, { dur: 0.12, vol: 0.03 }); return; }
   p.undo.push([id, prev]); if (p.undo.length > 100) p.undo.shift();
-  paintArea(id, state.color); popSound(state.color); savePage(); renderUndo();
+  paintArea(id, state.color); popSound(state.color); renderUndo();
   if (!p.praised && isFinished()) setTimeout(() => {
     if (state.page !== p || p.praised || !isFinished()) return;
     p.praised = true;
@@ -220,7 +210,7 @@ function renderUndo() { $("#undo-btn").disabled = !(state.page && state.page.und
 $("#undo-btn").addEventListener("click", () => {
   const p = state.page; if (!p || !p.undo.length) return;
   const [id, prev] = p.undo.pop();
-  paintArea(id, prev); savePage(); renderUndo(); tone(440, { dur: 0.2, vol: 0.05, slide: 0.6, type: "triangle" });
+  paintArea(id, prev); renderUndo(); tone(440, { dur: 0.2, vol: 0.05, slide: 0.6, type: "triangle" });
 });
 
 // The timer decides; the animation frame only draws the progress ring.
@@ -245,7 +235,7 @@ resetBtn.addEventListener("contextmenu", (e) => e.preventDefault());
 function clearPicture() {
   const p = state.page; if (!p) return;
   p.out.data.set(p.base.data); p.fills.clear(); p.undo = []; p.praised = false;
-  g2d.putImageData(p.out, 0, 0); savePage(); renderUndo(); $("#hint").hidden = true;
+  g2d.putImageData(p.out, 0, 0); renderUndo(); $("#hint").hidden = true;
   tone(660, { dur: 0.35, vol: 0.05, slide: 0.5, type: "triangle" });
 }
 

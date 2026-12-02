@@ -174,8 +174,6 @@ button:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
 }
 
 /* ---------- puzzle ---------- */
-.card { position: relative; }
-.card-badge { position: absolute; top: 4px; right: 6px; font-size: 26px; line-height: 1; z-index: 1; }
 .puzzle-area { flex: 1; min-height: 0; position: relative; touch-action: none; }
 /* The board shows the whole picture faded, with a dashed outline for every piece's place. */
 .puzzle-board {

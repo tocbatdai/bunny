@@ -1,9 +1,7 @@
-// A coloured version of a colouring picture, made in the browser from its line art and area
-// map: areas the child coloured keep the child's colours; every other inner area gets a cheerful
-// colour picked per picture (always the same for that picture). The background (areas touching
-// the page border) stays white unless the child coloured it.
+// Colour a puzzle from its line art and area map. Each inner area gets a consistent colour
+// for that picture. Areas touching the page border stay white.
 import { pagePaths, decodeAreas, COLORS } from "../pages.js";
-import { store, loadImage } from "./dom.js";
+import { loadImage } from "./dom.js";
 
 const AUTO = [0, 1, 2, 3, 4, 5, 6, 7, 9];   // palette indexes used for automatic colouring (no white, black, brown)
 
@@ -24,13 +22,11 @@ export async function colouredPicture(d) {
   for (let x = 0; x < w; x++) { edge[labels[x]] = 1; edge[labels[(h - 1) * w + x]] = 1; }
   for (let y = 0; y < h; y++) { edge[labels[y * w]] = 1; edge[labels[y * w + w - 1]] = 1; }
 
-  const saved = store.get("page:" + d.id, null) || {};
   let seed = 0; for (const ch of d.id) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
   const rgb = new Int16Array((areaCount + 1) * 3).fill(-1);
   for (let id = 1; id <= areaCount; id++) {
-    let ci = saved[id];
-    if (!COLORS[ci]) ci = edge[id] ? null : AUTO[(id * 7 + seed) % AUTO.length];
-    if (ci === null) continue;
+    if (edge[id]) continue;
+    const ci = AUTO[(id * 7 + seed) % AUTO.length];
     const hex = COLORS[ci][0];
     rgb[id * 3] = parseInt(hex.slice(1, 3), 16); rgb[id * 3 + 1] = parseInt(hex.slice(3, 5), 16); rgb[id * 3 + 2] = parseInt(hex.slice(5, 7), 16);
   }
