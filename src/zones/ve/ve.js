@@ -4,7 +4,7 @@
 // Each picture's colouring areas are pre-computed (tools/build.html), so opening a picture is:
 // fetch line art + area map, decode, draw. A tap paints one pre-indexed pixel list and redraws
 // only that area's rectangle, which keeps it smooth on low-end phones and tablets.
-import { drawings, colouringDrawings, detailedDrawings, categories } from "../../../data/drawings.js";
+import { drawings, colouringDrawings, detailedDrawings, storyDrawings, categories } from "../../../data/drawings.js";
 import { pagePaths, decodeAreas, indexAreas, COLORS } from "../../pages.js";
 import { $, store, loadImage } from "../../shared/dom.js";
 import { tone, unlockAudio, startMusic, stopMusic } from "../../shared/sound.js";
@@ -23,8 +23,10 @@ const state = {
   page: null,      // loaded page data (see openPicture)
   loadToken: 0,
 };
+const collections = new Map([["detailed", detailedDrawings], ["stories", storyDrawings]]);
+
 function pictureList() {
-  if (state.category === "detailed") return detailedDrawings;
+  if (collections.has(state.category)) return collections.get(state.category);
   return colouringDrawings.filter((d) => state.category === "all" || d.category === state.category);
 }
 
@@ -81,8 +83,9 @@ const canvas = $("#canvas"), g2d = canvas.getContext("2d", { willReadFrequently:
 async function openPicture(id) {
   const d = drawings.find((x) => x.id === id);
   if (!d) { navigate("ve", { replace: true }); return; }
-  if (d.category === "detailed" && state.category !== "detailed") selectCategory("detailed");
-  if (d.category !== "detailed" && state.category === "detailed") selectCategory("all");
+  const category = collections.has(d.category) ? d.category
+    : collections.has(state.category) ? "all" : state.category;
+  if (category !== state.category) selectCategory(category);
   const token = ++state.loadToken;
   hidePraise(); cancelHold(); fingers.clear();
   state.drawing = d; state.page = null;
@@ -105,7 +108,7 @@ async function openPicture(id) {
     const index = indexAreas(areas);
     state.page = {
       w, h, labels: areas.labels, ...index, base, shade, out: new ImageData(new Uint8ClampedArray(b), w, h),
-      required: d.category === "detailed" ? new Set(areas.targets) : requiredAreas(areas, index),
+      required: collections.has(d.category) ? new Set(areas.targets) : requiredAreas(areas, index),
       fills: new Map(), undo: [], praised: false,
     };
     canvas.hidden = false; $("#placeholder").hidden = true;

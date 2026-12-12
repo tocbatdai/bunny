@@ -122,9 +122,19 @@ export const detailedDrawings = [
   {"name":"Máy bay cánh quạt","id":"abby-plane","category":"detailed","src":"assets/coloring/detailed/plane.png"},
 ];
 
+export const storyDrawings = [
+  {"id":"scene-garden","name":"Gấu chăm vườn","category":"stories","src":"assets/coloring/stories/garden.png"},
+  {"id":"scene-forest","name":"Bạn bè trong rừng","category":"stories","src":"assets/coloring/stories/forest.png"},
+  {"id":"scene-puppy","name":"Cún con ngắm bướm","category":"stories","src":"assets/coloring/stories/puppy.png"},
+  {"id":"scene-picnic","name":"Thỏ con đi dã ngoại","category":"stories","src":"assets/coloring/stories/picnic.png"},
+  {"id":"scene-ocean","name":"Rùa con khám phá biển","category":"stories","src":"assets/coloring/stories/ocean.png"},
+  {"id":"scene-camp","name":"Cáo nhỏ đi cắm trại","category":"stories","src":"assets/coloring/stories/camp.png"},
+];
+
 export const drawings = [
   ...colouringDrawings,
   ...detailedDrawings,
+  ...storyDrawings,
   {"id":"police-001","name":"Xe cảnh sát","category":"transport","src":"assets/coloring/xe-canh-sat.svg"},
   {"id":"police-002","name":"Xe cảnh sát nhỏ","category":"transport","src":"assets/coloring/xe-canh-sat-nho.svg"},
   {"id":"police-003","name":"Xe tải cảnh sát","category":"transport","src":"assets/coloring/xe-tai-canh-sat.svg"},
@@ -241,5 +251,6 @@ export const categories = [
   { id: "nature", name: "Thiên nhiên", icon: "🌻" },
   { id: "characters", name: "Nhân vật", icon: "🧸" },
   { id: "transport", name: "Giao thông", icon: "🚗" },
-  { id: "detailed", name: "Tranh chi tiết", icon: "🖼️" }
+  { id: "detailed", name: "Tranh chi tiết", icon: "🖼️" },
+  { id: "stories", name: "Tranh kể chuyện", icon: "📖" }
 ];
