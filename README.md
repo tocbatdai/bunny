@@ -35,7 +35,7 @@ Trang chủ là một cảnh thế giới vẽ tay. Chạm vào một ngôi nhà
 ### Bé Vẽ Vui
 - Bộ **Cơ bản** có 83 tranh cho bé 2–3 tuổi, mỗi tranh có 1–5 vùng tô chính. Mục **Hoa quả** có 20 tranh.
 - Bộ **Tranh chi tiết** có 30 tranh với nhiều họa tiết và vùng tô hơn, như vịt che ô, bánh kem dâu và máy bay. Những họa tiết nhỏ có thể tô thêm sau khi hoàn thành các vùng chính.
-- Bộ **Tranh kể chuyện** có 6 cảnh với nhân vật, đồ vật và bối cảnh để tô, như gấu chăm vườn, các bạn thú trong rừng và cún con ngắm bướm.
+- Bộ **Tranh kể chuyện** có 18 cảnh với nhân vật, đồ vật và bối cảnh để tô. Các nhóm bạn thú cùng thu hoạch rau, xây lâu đài cát, làm bánh, chơi nhạc và tham gia nhiều hoạt động khác.
 - Chạm vào tranh là mở màn tô toàn màn hình. Nút 🏠 to ở góc trái để về trang chủ (nút Back của điện thoại cũng được).
 - 12 màu lớn, dễ chạm. Chạm một vùng là tô cả vùng, chạm lên nét vẽ thì tự chọn vùng gần nhất.
 - Nút ↶ quay lại bước trước. Nút ↺ phải **giữ** khoảng 1 giây mới xóa hết màu, bấm nhầm không sao.

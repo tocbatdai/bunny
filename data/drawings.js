@@ -123,6 +123,18 @@ export const detailedDrawings = [
 ];
 
 export const storyDrawings = [
+  {"id":"scene-harvest","name":"Cùng thu hoạch rau","category":"stories","src":"assets/coloring/stories/harvest.png"},
+  {"id":"scene-sandcastle","name":"Xây lâu đài cát","category":"stories","src":"assets/coloring/stories/sandcastle.png"},
+  {"id":"scene-bakery","name":"Tiệm bánh của các bạn thú","category":"stories","src":"assets/coloring/stories/bakery.png"},
+  {"id":"scene-pond-parade","name":"Đua thuyền lá","category":"stories","src":"assets/coloring/stories/pond-parade.png"},
+  {"id":"scene-woodland-band","name":"Ban nhạc trong rừng","category":"stories","src":"assets/coloring/stories/woodland-band.png"},
+  {"id":"scene-library","name":"Cùng đọc sách","category":"stories","src":"assets/coloring/stories/library.png"},
+  {"id":"scene-bridge","name":"Cùng làm cầu nhỏ","category":"stories","src":"assets/coloring/stories/bridge.png"},
+  {"id":"scene-birthday","name":"Sinh nhật trong vườn","category":"stories","src":"assets/coloring/stories/birthday.png"},
+  {"id":"scene-sledding","name":"Cùng trượt tuyết","category":"stories","src":"assets/coloring/stories/sledding.png"},
+  {"id":"scene-train","name":"Chuyến tàu của các bạn thú","category":"stories","src":"assets/coloring/stories/train.png"},
+  {"id":"scene-stargazing","name":"Cùng ngắm sao","category":"stories","src":"assets/coloring/stories/stargazing.png"},
+  {"id":"scene-mural","name":"Cùng vẽ tranh tường","category":"stories","src":"assets/coloring/stories/mural.png"},
   {"id":"scene-garden","name":"Gấu chăm vườn","category":"stories","src":"assets/coloring/stories/garden.png"},
   {"id":"scene-forest","name":"Bạn bè trong rừng","category":"stories","src":"assets/coloring/stories/forest.png"},
   {"id":"scene-puppy","name":"Cún con ngắm bướm","category":"stories","src":"assets/coloring/stories/puppy.png"},
