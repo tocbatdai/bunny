@@ -33,7 +33,8 @@ Trang chủ là một cảnh thế giới vẽ tay. Chạm vào một ngôi nhà
 - Chạm vào số lớn để nghe lại. Giọng đọc tiếng Việt chậm và có khoảng nghỉ giữa các số, kể cả khi bé chạm nhiều quả liên tiếp. Bài đếm dùng được khi không có mạng.
 
 ### Bé Vẽ Vui
-- Bộ 83 tranh cho bé 2–3 tuổi, mỗi tranh có 1–5 vùng tô, nét đậm và nền trắng. Mục **Hoa quả** có 20 tranh.
+- Bộ **Cơ bản** có 83 tranh cho bé 2–3 tuổi, mỗi tranh có 1–5 vùng tô chính. Mục **Hoa quả** có 20 tranh.
+- Bộ **Tranh chi tiết** có 30 tranh với nhiều họa tiết và vùng tô hơn, như vịt che ô, bánh kem dâu và máy bay. Những họa tiết nhỏ có thể tô thêm sau khi hoàn thành các vùng chính.
 - Chạm vào tranh là mở màn tô toàn màn hình. Nút 🏠 to ở góc trái để về trang chủ (nút Back của điện thoại cũng được).
 - 12 màu lớn, dễ chạm. Chạm một vùng là tô cả vùng, chạm lên nét vẽ thì tự chọn vùng gần nhất.
 - Nút ↶ quay lại bước trước. Nút ↺ phải **giữ** khoảng 1 giây mới xóa hết màu, bấm nhầm không sao.
@@ -98,6 +99,8 @@ Import repository vào Vercel (hoặc GitHub Pages). Không cần build command,
 
 ## Lưu ý về hình ảnh
 Tranh SVG trong `assets/coloring` là minh họa vector đơn giản tạo riêng cho dự án; nhóm "Nhân vật" là mascot nguyên bản. Cảnh thế giới ở trang chủ (`world.js`) và 48 con vật ở Vườn Thú (`animals.js`) cũng là hình vẽ nguyên bản cho dự án. Nếu muốn đưa nhân vật có bản quyền vào bản phát hành công khai, cần có quyền sử dụng artwork phù hợp.
+
+Bộ Tranh chi tiết sử dụng minh họa của Kulsoom Ayyaz trong *Coloring for Fun*, trang 2–31. Phần hình đã được tách khỏi tiêu đề, khung và chân trang in để tô trực tiếp trong ứng dụng. [Tài liệu gốc](https://drive.google.com/file/d/1nTWz4dG-gOZmq-9uUMrJ7clz3qIFJf9h/view?usp=sharing) · [Thông tin CC0 của Abby the Pup](https://www.abbythepup.com/about-us)
 
 ## Nguồn giọng đọc
 Các clip trong `assets/voice/be.m4a` và lời gọi “Học tập” được tạo từ giọng tổng hợp huấn luyện trên bộ dữ liệu VAIS 1000. [Piper VAIS 1000](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/vi/vi_VN/vais1000/medium/MODEL_CARD) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

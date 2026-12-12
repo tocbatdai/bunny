@@ -89,8 +89,42 @@ export const colouringDrawings = [
   {"id":"easy-mang-cut","name":"Quả măng cụt","category":"fruit","src":"assets/coloring/easy/mang-cut.svg"},
 ];
 
+export const detailedDrawings = [
+  {"name":"Mèo vờn bướm","id":"abby-cat","category":"detailed","src":"assets/coloring/detailed/cat.png"},
+  {"name":"Cá ngựa","id":"abby-seahorse","category":"detailed","src":"assets/coloring/detailed/seahorse.png"},
+  {"name":"Cua giơ càng","id":"abby-crab","category":"detailed","src":"assets/coloring/detailed/crab.png"},
+  {"name":"Lợn đốm","id":"abby-pig","category":"detailed","src":"assets/coloring/detailed/pig.png"},
+  {"name":"Cá heo","id":"abby-dolphin","category":"detailed","src":"assets/coloring/detailed/dolphin.png"},
+  {"name":"Hải cẩu","id":"abby-seal","category":"detailed","src":"assets/coloring/detailed/seal.png"},
+  {"name":"Mặt trời","id":"abby-sun","category":"detailed","src":"assets/coloring/detailed/sun.png"},
+  {"name":"Cú mèo ôm cành","id":"abby-owl","category":"detailed","src":"assets/coloring/detailed/owl.png"},
+  {"name":"Xe đạp","id":"abby-bike","category":"detailed","src":"assets/coloring/detailed/bike.png"},
+  {"name":"Kem ốc quế","id":"abby-ice-cream","category":"detailed","src":"assets/coloring/detailed/ice-cream.png"},
+  {"name":"Bánh kem dâu","id":"abby-cake","category":"detailed","src":"assets/coloring/detailed/cake.png"},
+  {"name":"Cầu vồng và mây","id":"abby-rainbow","category":"detailed","src":"assets/coloring/detailed/rainbow.png"},
+  {"name":"Dâu tây","id":"abby-strawberry","category":"detailed","src":"assets/coloring/detailed/strawberry.png"},
+  {"name":"Quả dứa","id":"abby-pineapple","category":"detailed","src":"assets/coloring/detailed/pineapple.png"},
+  {"name":"Miếng dưa hấu","id":"abby-watermelon","category":"detailed","src":"assets/coloring/detailed/watermelon.png"},
+  {"name":"Kỳ lân","id":"abby-unicorn","category":"detailed","src":"assets/coloring/detailed/unicorn.png"},
+  {"name":"Bướm hoa văn","id":"abby-butterfly","category":"detailed","src":"assets/coloring/detailed/butterfly.png"},
+  {"name":"Cà chua","id":"abby-tomato","category":"detailed","src":"assets/coloring/detailed/tomato.png"},
+  {"name":"Ô tô","id":"abby-car","category":"detailed","src":"assets/coloring/detailed/car.png"},
+  {"name":"Bông hoa","id":"abby-flower","category":"detailed","src":"assets/coloring/detailed/flower.png"},
+  {"name":"Gấu bông thắt nơ","id":"abby-teddy","category":"detailed","src":"assets/coloring/detailed/teddy.png"},
+  {"name":"Cún con","id":"abby-puppy","category":"detailed","src":"assets/coloring/detailed/puppy.png"},
+  {"name":"Vịt che ô","id":"abby-duck","category":"detailed","src":"assets/coloring/detailed/duck.png"},
+  {"name":"Bóng bãi biển","id":"abby-ball","category":"detailed","src":"assets/coloring/detailed/ball.png"},
+  {"name":"Tên lửa","id":"abby-rocket","category":"detailed","src":"assets/coloring/detailed/rocket.png"},
+  {"name":"Khủng long","id":"abby-dinosaur","category":"detailed","src":"assets/coloring/detailed/dinosaur.png"},
+  {"name":"Hươu cao cổ","id":"abby-giraffe","category":"detailed","src":"assets/coloring/detailed/giraffe.png"},
+  {"name":"Voi đội mũ","id":"abby-elephant","category":"detailed","src":"assets/coloring/detailed/elephant.png"},
+  {"name":"Hổ vằn","id":"abby-tiger","category":"detailed","src":"assets/coloring/detailed/tiger.png"},
+  {"name":"Máy bay cánh quạt","id":"abby-plane","category":"detailed","src":"assets/coloring/detailed/plane.png"},
+];
+
 export const drawings = [
   ...colouringDrawings,
+  ...detailedDrawings,
   {"id":"police-001","name":"Xe cảnh sát","category":"transport","src":"assets/coloring/xe-canh-sat.svg"},
   {"id":"police-002","name":"Xe cảnh sát nhỏ","category":"transport","src":"assets/coloring/xe-canh-sat-nho.svg"},
   {"id":"police-003","name":"Xe tải cảnh sát","category":"transport","src":"assets/coloring/xe-tai-canh-sat.svg"},
@@ -201,10 +235,11 @@ export const drawings = [
 ];
 
 export const categories = [
-  { id: "all", name: "Tất cả", icon: "✨" },
+  { id: "all", name: "Cơ bản", icon: "✨" },
   { id: "animals", name: "Động vật", icon: "🐻" },
   { id: "fruit", name: "Hoa quả", icon: "🍌" },
   { id: "nature", name: "Thiên nhiên", icon: "🌻" },
   { id: "characters", name: "Nhân vật", icon: "🧸" },
-  { id: "transport", name: "Giao thông", icon: "🚗" }
+  { id: "transport", name: "Giao thông", icon: "🚗" },
+  { id: "detailed", name: "Tranh chi tiết", icon: "🖼️" }
 ];

@@ -4,7 +4,7 @@
 // Each picture's colouring areas are pre-computed (tools/build.html), so opening a picture is:
 // fetch line art + area map, decode, draw. A tap paints one pre-indexed pixel list and redraws
 // only that area's rectangle, which keeps it smooth on low-end phones and tablets.
-import { drawings, colouringDrawings, categories } from "../../../data/drawings.js";
+import { drawings, colouringDrawings, detailedDrawings, categories } from "../../../data/drawings.js";
 import { pagePaths, decodeAreas, indexAreas, COLORS } from "../../pages.js";
 import { $, store, loadImage } from "../../shared/dom.js";
 import { tone, unlockAudio, startMusic, stopMusic } from "../../shared/sound.js";
@@ -23,7 +23,10 @@ const state = {
   page: null,      // loaded page data (see openPicture)
   loadToken: 0,
 };
-const pictureList = () => colouringDrawings.filter((d) => state.category === "all" || d.category === state.category);
+function pictureList() {
+  if (state.category === "detailed") return detailedDrawings;
+  return colouringDrawings.filter((d) => state.category === "all" || d.category === state.category);
+}
 
 /* ------------------------------------------------------------- zone API */
 export function show([id]) {
@@ -44,10 +47,14 @@ function renderGrid() {
   $("#grid").innerHTML = pictureList().map((d) =>
     `<button class="card" type="button" data-id="${d.id}"><img src="${pagePaths(d).thumb}" alt="" width="320" height="320" loading="lazy" decoding="async"><span>${d.name}</span></button>`).join("");
 }
+function selectCategory(category) {
+  state.category = category;
+  store.set("category", category);
+  renderTabs(); renderGrid();
+}
 $("#tabs").addEventListener("click", (e) => {
   const b = e.target.closest("[data-cat]"); if (!b) return;
-  state.category = b.dataset.cat; store.set("category", state.category);
-  renderTabs(); renderGrid(); window.scrollTo(0, 0);
+  selectCategory(b.dataset.cat); window.scrollTo(0, 0);
 });
 $("#grid").addEventListener("click", (e) => {
   const card = e.target.closest("[data-id]"); if (!card) return;
@@ -74,6 +81,8 @@ const canvas = $("#canvas"), g2d = canvas.getContext("2d", { willReadFrequently:
 async function openPicture(id) {
   const d = drawings.find((x) => x.id === id);
   if (!d) { navigate("ve", { replace: true }); return; }
+  if (d.category === "detailed" && state.category !== "detailed") selectCategory("detailed");
+  if (d.category !== "detailed" && state.category === "detailed") selectCategory("all");
   const token = ++state.loadToken;
   hidePraise(); cancelHold(); fingers.clear();
   state.drawing = d; state.page = null;
@@ -96,7 +105,8 @@ async function openPicture(id) {
     const index = indexAreas(areas);
     state.page = {
       w, h, labels: areas.labels, ...index, base, shade, out: new ImageData(new Uint8ClampedArray(b), w, h),
-      required: requiredAreas(areas, index), fills: new Map(), undo: [], praised: false,
+      required: d.category === "detailed" ? new Set(areas.targets) : requiredAreas(areas, index),
+      fills: new Map(), undo: [], praised: false,
     };
     canvas.hidden = false; $("#placeholder").hidden = true;
   } catch (err) {
